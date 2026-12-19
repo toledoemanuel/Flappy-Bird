@@ -3,6 +3,7 @@
 
 #include "Player.h"
 #include "Obstacle.h"
+#include "Score.h"
 
 #include <vector>
 
@@ -21,6 +22,7 @@ class Game
         GameState state;
 
         Player player;
+        Score score;
         std::vector<Obstacle> obstacles;
 
         float spawnTimer;
@@ -32,6 +34,7 @@ class Game
         void spawnObstacle();
         bool checkCollision() const;
         void reset();
+        void updateScore();
 
     public:
         Game();

@@ -57,6 +57,16 @@ void Game::draw()
         obstacle.draw();
     }
 
+    DrawText(
+        TextFormat("Score: %d", score.getPoints()),
+        20, 20, 30, BLACK
+    );
+
+    DrawText(
+        TextFormat("High Score: %d", score.getHighScore()),
+        20, 60, 20, BLACK
+    );
+
     if (state == GameState::GAME_OVER)
     {
         DrawText("GAME OVER", 250, 250, 40, RED);
@@ -110,7 +120,12 @@ void Game::update()
     );
 
     if (checkCollision())
+    {
         state = GameState::GAME_OVER;
+        return;
+    }
+
+    updateScore();
 }
 
 void Game::spawnObstacle()
@@ -141,6 +156,7 @@ bool Game::checkCollision() const
 void Game::reset()
 {
     player.reset();
+    score.reset();
 
     obstacles.clear();
 
@@ -149,4 +165,16 @@ void Game::reset()
     spawnObstacle();
 
     state = GameState::PLAYING;
+}
+
+void Game::updateScore()
+{
+    for (Obstacle& obstacle : obstacles)
+    {
+        if (!obstacle.hasPassed() && obstacle.isBehind(player))
+        {
+            score.increment();
+            obstacle.markAsPassed();
+        }
+    }
 }
