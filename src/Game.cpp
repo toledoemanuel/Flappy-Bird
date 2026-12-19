@@ -60,7 +60,7 @@ void Game::draw()
     {
         for (Obstacle& obstacle : obstacles)
         {
-            obstacle.draw();
+            obstacle.draw(renderer.getWoodTexture());
         }
         
         player.draw();
