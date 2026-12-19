@@ -89,6 +89,8 @@ void Renderer::loadResources()
     forestBackground = LoadTexture("assets/textures/forest.png");
 
     woodTexture = LoadTexture("assets/textures/wood.png");
+
+    birdTexture = LoadTexture("assets/textures/bird.png");
 }
 
 void Renderer::unloadResources()
@@ -104,10 +106,21 @@ void Renderer::unloadResources()
         UnloadTexture(woodTexture);
         woodTexture = {};
     }
+
+    if (birdTexture.id != 0)
+    {
+        UnloadTexture(birdTexture);
+        birdTexture = {};
+    }
 }
 
 // Retorna uma referência constante pra usar a textura sem transferir a propriedade e alterar seus atributos
 const Texture2D& Renderer::getWoodTexture() const
 {
     return woodTexture;
+}
+
+const Texture2D& Renderer::getBirdTexture() const
+{
+    return birdTexture;
 }
