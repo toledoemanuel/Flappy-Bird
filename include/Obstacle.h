@@ -16,6 +16,8 @@ class Obstacle
 
         void draw();
         void update(float dt);
+
+        bool isOffScreen() const;
 };
 
 #endif

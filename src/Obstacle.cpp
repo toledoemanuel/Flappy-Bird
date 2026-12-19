@@ -30,3 +30,8 @@ void Obstacle::update(float dt)
     upper.x -= speed * dt;
     lower.x -= speed * dt;
 }
+
+bool Obstacle::isOffScreen() const
+{
+    return upper.x + upper.width <= 0;
+}
