@@ -59,8 +59,8 @@ void Game::draw()
 
     if (state == GameState::GAME_OVER)
     {
-        DrawText("GAME OVER", 270, 250, 40, RED);
-        DrawText("Press R to restart", 250, 310, 20, BLACK);
+        DrawText("GAME OVER", 250, 250, 40, RED);
+        DrawText("Press R to restart", 280, 310, 20, BLACK);
     }
 
     EndDrawing();
@@ -69,7 +69,11 @@ void Game::draw()
 void Game::update()
 {
     if (state == GameState::GAME_OVER)
+    {
+        if (IsKeyPressed(KEY_R))
+            reset();
         return;
+    }
     
     
     float dt = GetFrameTime();
@@ -132,4 +136,17 @@ bool Game::checkCollision() const
     }
 
     return false;
+}
+
+void Game::reset()
+{
+    player.reset();
+
+    obstacles.clear();
+
+    spawnTimer = 0.0f;
+
+    spawnObstacle();
+
+    state = GameState::PLAYING;
 }

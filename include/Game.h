@@ -31,6 +31,7 @@ class Game
         void draw();
         void spawnObstacle();
         bool checkCollision() const;
+        void reset();
 
     public:
         Game();
