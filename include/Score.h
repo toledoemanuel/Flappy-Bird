@@ -15,6 +15,9 @@ class Score
 
         void increment();
         void reset();
+
+        void loadHighScore();
+        void saveHighScore() const;
 };
 
 #endif
