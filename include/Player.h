@@ -13,12 +13,16 @@ class Player
         float gravity;
         float jumpForce;
         float rotation;
+        int animationFrame;
+        float animationTimer;
+        float frameDuration;
 
     public:
         Player();
 
-        void draw(const Texture2D& texture);
+        void draw(const Texture2D& wingsUp, const Texture2D& wingsDown);
         void update(float dt);
+        void updateAnimation(float dt);
         void jump();
         void reset();
 

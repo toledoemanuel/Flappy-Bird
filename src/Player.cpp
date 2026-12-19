@@ -23,8 +23,10 @@ float Player::getRadius() const
     return radius;
 }
 
-void Player::draw(const Texture2D& texture)
+void Player::draw(const Texture2D& wingsUp, const Texture2D& wingsDown)
 {
+    const Texture2D& texture = (animationFrame == 1 && wingsDown.id != 0) ? wingsDown : wingsUp;
+
     if (texture.id == 0 || texture.width <= 0 || texture.height <= 0)
     {
         DrawCircleV(position, radius, YELLOW);
@@ -80,6 +82,21 @@ void Player::update(float dt)
     );
 
     rotation += (targetRotation - rotation) * std::min(10.0f * dt, 1.0f);
+
+    updateAnimation(dt);
+}
+
+void Player::updateAnimation(float dt)
+{
+    animationTimer += dt;
+
+    while (animationTimer >= frameDuration)
+    {
+        animationTimer -= frameDuration;
+
+        // Usamos % 2 porque isso dá como resultado 0 ou 1, indicando os possíveis frames da asa, atualmente são 2
+        animationFrame = (animationFrame + 1) % 2;
+    }
 }
 
 void Player::jump()
@@ -95,4 +112,6 @@ void Player::reset()
     position.y = 300;
     velocity = 0.0f;
     rotation = 0.0f;
+    animationFrame = 0;
+    animationTimer = 0.0f;
 }
