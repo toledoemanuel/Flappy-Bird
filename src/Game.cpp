@@ -63,7 +63,7 @@ void Game::draw()
             obstacle.draw(renderer.getWoodTexture());
         }
         
-        player.draw(renderer.getBirdTexture());
+        player.draw(renderer.getBirdTexture(), renderer.getBirdDownTexture());
 
         renderer.drawScore(score.getPoints(), score.getHighScore());
 
