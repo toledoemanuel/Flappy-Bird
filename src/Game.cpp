@@ -100,3 +100,22 @@ void Game::spawnObstacle()
     // Mesma ideia do: obstacles.push_back(Obstacle(screenWidth, screenHeight)), só que sem precisar criar um objeto temporário
     obstacles.emplace_back(screenWidth, screenHeight);
 }
+
+bool Game::checkCollision() const
+{
+    Vector2 position = player.getPosition();
+    float radius = player.getRadius();
+
+    // verifica os limites (em cima e embaixo)
+    if (position.y - radius <= 0 || position.y + radius >= screenHeight)
+        return true;
+    
+    // verifica os obstáculos
+    for (const Obstacle& obstacle : obstacles)
+    {
+        if (obstacle.checkCollision(player))
+            return true;
+    }
+
+    return false;
+}

@@ -22,6 +22,7 @@ class Game
         void update();
         void draw();
         void spawnObstacle();
+        bool checkCollision() const;
 
     public:
         Game();
