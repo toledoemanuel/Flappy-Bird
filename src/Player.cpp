@@ -11,6 +11,16 @@ Player::Player()
     jumpForce = 350.0f;
 }
 
+Vector2 Player::getPosition() const
+{
+    return position;
+}
+
+float Player::getRadius() const
+{
+    return radius;
+}
+
 void Player::draw()
 {
     DrawCircleV(position, radius, YELLOW);
