@@ -30,7 +30,9 @@ void Player::draw(const Texture2D& texture)
         return;
     }
 
-    float scale = (2.0f * radius) / std::max(texture.width, texture.height);
+    float visualScale = 2.0f;
+
+    float scale = (2.0f * radius * visualScale) / std::max(texture.width, texture.height);
 
     float width = texture.width * scale;
     float height = texture.height * scale;
