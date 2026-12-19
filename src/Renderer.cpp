@@ -1,4 +1,5 @@
 #include "Renderer.h"
+#include <iostream>
 
 void Renderer::drawCenteredText(const char* text, int y, int fontSize, Color color)
 {
@@ -82,12 +83,11 @@ void Renderer::drawBackground()
     drawCloud(385, 60, 0.8f);
     drawCloud(675, 140, 1.2f);
     drawCloud(580, 320, 0.7f);
-    drawCloud(100, 370, 0.65f);
 }
 
 void Renderer::loadResources()
 {
-    forestBackground = LoadTexture("assetz/textures/forest.png");
+    forestBackground = LoadTexture("assets/textures/forest.png");
 }
 
 void Renderer::unloadResources()

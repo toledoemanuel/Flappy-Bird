@@ -25,6 +25,8 @@ Game::Game()
 
     InitWindow(screenWidth, screenHeight, "Sky Flight");
 
+    renderer.loadResources();
+
     SetTargetFPS(targetFps);
 
     spawnObstacle();
@@ -32,6 +34,7 @@ Game::Game()
 
 Game::~Game()
 {
+    renderer.unloadResources();
     CloseWindow();
 }
 
