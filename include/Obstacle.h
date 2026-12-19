@@ -10,7 +10,6 @@ class Obstacle
         // tipo composto (struct) de dados da biblioteca raylib com float x, float y, float width, float height
         Rectangle upper;
         Rectangle lower;
-        float speed;
         bool passed;
 
         void drawTrunk(Rectangle rect, const Texture2D& texture) const;
@@ -19,7 +18,7 @@ class Obstacle
         Obstacle(float x, int screenHeight);
 
         void draw(const Texture2D& texture);
-        void update(float dt);
+        void update(float dt, float speed);
 
         bool isOffScreen() const;
         bool checkCollision(const Player& player) const;

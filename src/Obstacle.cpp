@@ -17,8 +17,6 @@ Obstacle::Obstacle(float x, int screenHeight)
     lower.y = upperHeight + gap;
     lower.width = width;
     lower.height = screenHeight - lower.y;
-
-    speed = 200.f;
 }
 
 void Obstacle::drawTrunk(Rectangle rect, const Texture2D& texture) const
@@ -67,7 +65,7 @@ void Obstacle::draw(const Texture2D& texture)
     drawTrunk(lower, texture);
 }
 
-void Obstacle::update(float dt)
+void Obstacle::update(float dt, float speed)
 {
     upper.x -= speed * dt;
     lower.x -= speed * dt;

@@ -38,6 +38,8 @@ class Game
         void reset();
         void updateScore();
 
+        int getDifficultyLevel() const;
+        float getObstacleSpeed() const;
 
     public:
         Game();

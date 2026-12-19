@@ -103,13 +103,16 @@ void Game::update()
     }
 
     player.update(dt);
+    float speed = getObstacleSpeed();
 
     for (Obstacle& obstacle : obstacles)
     {
-        obstacle.update(dt);
+        obstacle.update(dt,speed);
     }
     
+    spawnInterval = 320.0f / speed;
     spawnTimer += dt;
+
     if (spawnTimer >= spawnInterval)
     {
         spawnObstacle();
@@ -186,5 +189,15 @@ void Game::updateScore()
             obstacle.markAsPassed();
         }
     }
+}
+
+int Game::getDifficultyLevel() const
+{
+    return std::min(1 + score.getPoints() / 5, 7);
+}
+
+float Game::getObstacleSpeed() const
+{
+    return 200.0f + (getDifficultyLevel() - 1) * 25.0f;
 }
 
