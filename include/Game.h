@@ -4,6 +4,7 @@
 #include "Player.h"
 #include "Obstacle.h"
 #include "Score.h"
+#include "Renderer.h"
 
 #include <vector>
 
@@ -25,18 +26,18 @@ class Game
         Player player;
         Score score;
         std::vector<Obstacle> obstacles;
+        Renderer renderer;
 
         float spawnTimer;
         float spawnInterval;
 
-        void drawMenu();
         void update();
         void draw();
         void spawnObstacle();
         bool checkCollision() const;
         void reset();
         void updateScore();
-        void drawCenteredText(const char* text, int y, int fontSize, Color color);
+
 
     public:
         Game();
