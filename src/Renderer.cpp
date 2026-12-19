@@ -52,9 +52,49 @@ void Renderer::drawBackground()
 {
     ClearBackground(SKYBLUE);
 
+    if (forestBackground.id != 0)
+    {
+        Rectangle source = {
+            0.0f,
+            0.0f,
+            static_cast<float>(forestBackground.width),
+            static_cast<float>(forestBackground.height)
+        };
+
+        Rectangle destination = {
+            0.0f,
+            0.0f,
+            static_cast<float>(GetScreenWidth()),
+            static_cast<float>(GetScreenHeight())
+        };
+
+        DrawTexturePro(
+            forestBackground,
+            source,
+            destination,
+            {0.0f, 0.0f},
+            0.0f,
+            WHITE
+        );
+    }
+
     drawCloud(105, 125, 1.1f);
     drawCloud(385, 60, 0.8f);
     drawCloud(675, 140, 1.2f);
     drawCloud(580, 320, 0.7f);
     drawCloud(100, 370, 0.65f);
+}
+
+void Renderer::loadResources()
+{
+    forestBackground = LoadTexture("assetz/textures/forest.png");
+}
+
+void Renderer::unloadResources()
+{
+    if (forestBackground.id != 0)
+    {
+        UnloadTexture(forestBackground);
+        forestBackground = {};
+    }
 }
