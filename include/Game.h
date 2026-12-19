@@ -6,18 +6,26 @@
 
 #include <vector>
 
+enum class GameState
+{
+    PLAYING,
+    GAME_OVER
+};
+
 class Game
 {
     private:
         int screenWidth;
         int screenHeight;
         int targetFps;
+        GameState state;
 
         Player player;
         std::vector<Obstacle> obstacles;
 
         float spawnTimer;
         float spawnInterval;
+
 
         void update();
         void draw();
@@ -30,5 +38,6 @@ class Game
 
         void run();
 };
+
 
 #endif

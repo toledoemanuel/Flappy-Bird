@@ -21,6 +21,7 @@ Game::Game()
     targetFps = 60;
     spawnTimer = 0.0f;
     spawnInterval = 1.6f;
+    state = GameState::PLAYING;
 
     InitWindow(screenWidth, screenHeight, "Sky Flight");
 
@@ -56,11 +57,21 @@ void Game::draw()
         obstacle.draw();
     }
 
+    if (state == GameState::GAME_OVER)
+    {
+        DrawText("GAME OVER", 270, 250, 40, RED);
+        DrawText("Press R to restart", 250, 310, 20, BLACK);
+    }
+
     EndDrawing();
 }
 
 void Game::update()
 {
+    if (state == GameState::GAME_OVER)
+        return;
+    
+    
     float dt = GetFrameTime();
 
     if (IsKeyPressed(KEY_SPACE))
@@ -93,6 +104,9 @@ void Game::update()
         ),
         obstacles.end()
     );
+
+    if (checkCollision())
+        state = GameState::GAME_OVER;
 }
 
 void Game::spawnObstacle()
