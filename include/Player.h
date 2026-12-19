@@ -12,6 +12,7 @@ class Player
         float velocity;
         float gravity;
         float jumpForce;
+        float rotation;
 
     public:
         Player();

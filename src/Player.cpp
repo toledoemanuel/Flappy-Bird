@@ -10,6 +10,7 @@ Player::Player()
     velocity = 0.0f;
     gravity = 800.0f;
     jumpForce = 350.0f;
+    rotation = 0.0f;
 }
 
 Vector2 Player::getPosition() const
@@ -61,7 +62,7 @@ void Player::draw(const Texture2D& texture)
         source,
         destination,
         origin,
-        0.0f,
+        rotation,
         WHITE
     );
 }
@@ -71,6 +72,14 @@ void Player::update(float dt)
     // dt = 1 / FPS, nesse caso definido em 60. Unidade de medida é segundos.
     velocity += gravity * dt;
     position.y += velocity * dt;
+
+    float targetRotation = std::clamp(
+        velocity * 0.1f,
+        -30.0f,
+        60.0f
+    );
+
+    rotation += (targetRotation - rotation) * std::min(10.0f * dt, 1.0f);
 }
 
 void Player::jump()
@@ -85,4 +94,5 @@ void Player::reset()
     position.x = 200;
     position.y = 300;
     velocity = 0.0f;
+    rotation = 0.0f;
 }
