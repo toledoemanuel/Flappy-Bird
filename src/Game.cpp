@@ -40,5 +40,7 @@ void Game::draw()
 
 void Game::update()
 {
+    float dt = GetFrameTime();
 
+    player.update(dt);
 }
