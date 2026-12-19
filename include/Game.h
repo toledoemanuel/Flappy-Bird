@@ -4,18 +4,24 @@
 #include "Player.h"
 #include "Obstacle.h"
 
+#include <vector>
+
 class Game
 {
     private:
-        int ScreenWidth;
-        int ScreenHeight;
+        int screenWidth;
+        int screenHeight;
         int targetFps;
 
         Player player;
-        Obstacle Obstacle;
+        std::vector<Obstacle> obstacles;
+
+        float spawnTimer;
+        float spawnInterval;
 
         void update();
         void draw();
+        void spawnObstacle();
 
     public:
         Game();

@@ -1,5 +1,6 @@
 #include "Game.h"
 #include "raylib.h"
+#include <algorithm>
 using namespace std;
 
 // Fazemos isso pois Obstacle é um TAD e é atributo de Game. Como tem construtor que recebe parâmetros, precisamos
@@ -13,15 +14,19 @@ using namespace std;
 // }
 // Isso é chamado de Lista de Inicialização
 
-Game::Game() : Obstacle (700.0f, 600)
+Game::Game()
 {
-    ScreenWidth = 800;
-    ScreenHeight = 600;
+    screenWidth = 800;
+    screenHeight = 600;
     targetFps = 60;
+    spawnTimer = 0.0f;
+    spawnInterval = 1.6f;
 
-    InitWindow(ScreenWidth, ScreenHeight, "Sky Flight");
+    InitWindow(screenWidth, screenHeight, "Sky Flight");
 
     SetTargetFPS(targetFps);
+
+    spawnObstacle();
 }
 
 Game::~Game()
@@ -45,7 +50,11 @@ void Game::draw()
     ClearBackground(SKYBLUE);
 
     player.draw();
-    Obstacle.draw();
+
+    for (Obstacle& obstacle : obstacles)
+    {
+        obstacle.draw();
+    }
 
     EndDrawing();
 }
@@ -60,5 +69,34 @@ void Game::update()
     }
 
     player.update(dt);
-    Obstacle.update(dt);
+
+    for (Obstacle& obstacle : obstacles)
+    {
+        obstacle.update(dt);
+    }
+    
+    spawnTimer += dt;
+    if (spawnTimer >= spawnInterval)
+    {
+        spawnObstacle();
+        spawnTimer -= spawnInterval;
+    }
+
+    obstacles.erase(
+        remove_if(
+            obstacles.begin(),
+            obstacles.end(),
+            [](const Obstacle& obstacle)
+            {
+                return obstacle.isOffScreen();
+            }
+        ),
+        obstacles.end()
+    );
+}
+
+void Game::spawnObstacle()
+{
+    // Mesma ideia do: obstacles.push_back(Obstacle(screenWidth, screenHeight)), só que sem precisar criar um objeto temporário
+    obstacles.emplace_back(screenWidth, screenHeight);
 }
