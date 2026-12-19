@@ -13,10 +13,12 @@ class Obstacle
         float speed;
         bool passed;
 
+        void drawTrunk(Rectangle rect, const Texture2D& texture) const;
+
     public:
         Obstacle(float x, int screenHeight);
 
-        void draw();
+        void draw(const Texture2D& texture);
         void update(float dt);
 
         bool isOffScreen() const;

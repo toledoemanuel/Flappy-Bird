@@ -1,4 +1,5 @@
 #include "Obstacle.h"
+#include <algorithm>
 
 Obstacle::Obstacle(float x, int screenHeight)
 {
@@ -20,10 +21,50 @@ Obstacle::Obstacle(float x, int screenHeight)
     speed = 200.f;
 }
 
-void Obstacle::draw()
+void Obstacle::drawTrunk(Rectangle rect, const Texture2D& texture) const
 {
-    DrawRectangleRec(upper, DARKBROWN);
-    DrawRectangleRec(lower, DARKBROWN);
+    if (texture.id == 0 || texture.width <= 0 || texture.height <= 0)
+    {
+        DrawRectangleRec(rect, BROWN);
+        return;
+    }
+
+    float scale = rect.width / texture.width;
+    float tileHeight = texture.height * scale;
+
+    for (float offset = 0; offset < rect.height; offset += tileHeight)
+    {
+        float height = std::min(tileHeight, rect.height - offset);
+
+        Rectangle source = {
+            0.0f,
+            0.0f,
+            static_cast<float>(texture.width),
+            height / scale
+        };
+
+        Rectangle destination = {
+            rect.x,
+            rect.y + offset,
+            rect.width,
+            height
+        };
+
+        DrawTexturePro(
+            texture,
+            source,
+            destination,
+            {0.0f, 0.0f},
+            0.0f,
+            WHITE
+        );
+    }
+}
+
+void Obstacle::draw(const Texture2D& texture)
+{
+    drawTrunk(upper, texture);
+    drawTrunk(lower, texture);
 }
 
 void Obstacle::update(float dt)
