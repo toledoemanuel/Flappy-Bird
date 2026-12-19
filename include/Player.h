@@ -16,7 +16,7 @@ class Player
     public:
         Player();
 
-        void draw();
+        void draw(const Texture2D& texture);
         void update(float dt);
         void jump();
         void reset();

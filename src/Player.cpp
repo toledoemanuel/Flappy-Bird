@@ -1,4 +1,5 @@
 #include "Player.h"
+#include <algorithm>
 
 Player::Player()
 {
@@ -21,9 +22,46 @@ float Player::getRadius() const
     return radius;
 }
 
-void Player::draw()
+void Player::draw(const Texture2D& texture)
 {
-    DrawCircleV(position, radius, YELLOW);
+    if (texture.id == 0 || texture.width <= 0 || texture.height <= 0)
+    {
+        DrawCircleV(position, radius, YELLOW);
+        return;
+    }
+
+    float scale = (2.0f * radius) / std::max(texture.width, texture.height);
+
+    float width = texture.width * scale;
+    float height = texture.height * scale;
+
+    Rectangle source = {
+        0.0f,
+        0.0f,
+        static_cast<float>(texture.width),
+        static_cast<float>(texture.height)
+    };
+
+    Rectangle destination = {
+        position.x,
+        position.y,
+        width,
+        height
+    };
+
+    Vector2 origin = {
+        width / 2.0f,
+        height / 2.0f
+    };
+
+    DrawTexturePro(
+        texture,
+        source,
+        destination,
+        origin,
+        0.0f,
+        WHITE
+    );
 }
 
 void Player::update(float dt)
