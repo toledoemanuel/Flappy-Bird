@@ -36,6 +36,7 @@ class Game
         bool checkCollision() const;
         void reset();
         void updateScore();
+        void drawCenteredText(const char* text, int y, int fontSize, Color color);
 
     public:
         Game();

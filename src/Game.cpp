@@ -46,13 +46,13 @@ void Game::run()
 
 void Game::drawMenu()
 {
-    DrawText("SKYFLIGHT", 250, 160, 50, DARKBLUE);
+    drawCenteredText("SKYFLIGHT", 160, 50, DARKBLUE);
 
-    DrawText("Press ENTER to play", 230, 300, 24, BLACK);
+    drawCenteredText("Press ENTER to play", 300, 24, BLACK);
 
-    DrawText("SPACEBAR - Boost", 340, 400, 20, DARKGRAY);
+    drawCenteredText("SPACEBAR - Boost", 400, 20, DARKGRAY);
 
-    DrawText(TextFormat("High Score: %d", score.getHighScore()), 330, 460, 20, DARKBLUE);
+    drawCenteredText(TextFormat("High Score: %d", score.getHighScore()), 460, 20, DARKBLUE);
 }
 
 void Game::draw()
@@ -85,9 +85,9 @@ void Game::draw()
 
         if (state == GameState::GAME_OVER)
         {
-            DrawText("GAME OVER", 250, 250, 40, RED);
-            DrawText("Press R to restart", 280, 310, 20, BLACK);
-            DrawText("Press M to return to menu", 220, 350, 20, BLACK);
+            drawCenteredText("GAME OVER", 250, 40, RED);
+            drawCenteredText("Press R to restart", 310, 20, BLACK);
+            drawCenteredText("Press M to return to menu", 350, 20, BLACK);
         }
     }
 
@@ -204,4 +204,13 @@ void Game::updateScore()
             obstacle.markAsPassed();
         }
     }
+}
+
+void Game::drawCenteredText(const char* text, int y, int fontSize, Color color)
+{
+    int textWidth = MeasureText(text, fontSize);
+
+    int x = (screenWidth - textWidth) / 2;
+
+    DrawText(text, x, y, fontSize, color);
 }
