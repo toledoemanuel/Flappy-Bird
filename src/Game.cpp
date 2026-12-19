@@ -33,5 +33,12 @@ void Game::draw()
 
     ClearBackground(SKYBLUE);
 
+    player.draw();
+
     EndDrawing();
+}
+
+void Game::update()
+{
+
 }
