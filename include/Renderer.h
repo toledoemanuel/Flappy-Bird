@@ -12,6 +12,7 @@ class Renderer
         Texture2D forestBackground{};
         Texture2D woodTexture{};
         Texture2D birdTexture{};
+        Texture2D birdDownTexture{};
 
     public:
         void drawBackground();
@@ -23,6 +24,7 @@ class Renderer
 
         const Texture2D& getWoodTexture() const;
         const Texture2D& getBirdTexture() const;
+        const Texture2D& getBirdDownTexture() const;
 };
 
 #endif
