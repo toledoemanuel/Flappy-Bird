@@ -18,3 +18,20 @@ Game::~Game()
     CloseWindow();
 }
 
+void Game::run()
+{
+    while(!WindowShouldClose())
+    {
+        update();
+        draw();
+    }
+}
+
+void Game::draw()
+{
+    BeginDrawing();
+
+    ClearBackground(SKYBLUE);
+
+    EndDrawing();
+}
