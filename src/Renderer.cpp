@@ -1,5 +1,4 @@
 #include "Renderer.h"
-#include <iostream>
 
 void Renderer::drawCenteredText(const char* text, int y, int fontSize, Color color)
 {
@@ -88,6 +87,8 @@ void Renderer::drawBackground()
 void Renderer::loadResources()
 {
     forestBackground = LoadTexture("assets/textures/forest.png");
+
+    woodTexture = LoadTexture("assets/textures/wood.png");
 }
 
 void Renderer::unloadResources()
@@ -97,4 +98,16 @@ void Renderer::unloadResources()
         UnloadTexture(forestBackground);
         forestBackground = {};
     }
+
+    if (woodTexture.id != 0)
+    {
+        UnloadTexture(woodTexture);
+        woodTexture = {};
+    }
+}
+
+// Retorna uma referência constante pra usar a textura sem transferir a propriedade e alterar seus atributos
+const Texture2D& Renderer::getWoodTexture() const
+{
+    return woodTexture;
 }
