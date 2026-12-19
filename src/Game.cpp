@@ -21,7 +21,7 @@ Game::Game()
     targetFps = 60;
     spawnTimer = 0.0f;
     spawnInterval = 1.6f;
-    state = GameState::PLAYING;
+    state = GameState::MENU;
 
     InitWindow(screenWidth, screenHeight, "Sky Flight");
 
@@ -44,33 +44,51 @@ void Game::run()
     }
 }
 
+void Game::drawMenu()
+{
+    DrawText("SKYFLIGHT", 250, 160, 50, DARKBLUE);
+
+    DrawText("Press ENTER to play", 230, 300, 24, BLACK);
+
+    DrawText("SPACEBAR - Boost", 340, 400, 20, DARKGRAY);
+
+    DrawText(TextFormat("High Score: %d", score.getHighScore()), 330, 460, 20, DARKBLUE);
+}
+
 void Game::draw()
 {
     BeginDrawing();
 
     ClearBackground(SKYBLUE);
 
-    player.draw();
-
-    for (Obstacle& obstacle : obstacles)
+    if (state == GameState::MENU)
+        drawMenu();
+    
+    else
     {
-        obstacle.draw();
-    }
+        player.draw();
 
-    DrawText(
-        TextFormat("Score: %d", score.getPoints()),
-        20, 20, 30, BLACK
-    );
+        for (Obstacle& obstacle : obstacles)
+        {
+            obstacle.draw();
+        }
 
-    DrawText(
-        TextFormat("High Score: %d", score.getHighScore()),
-        20, 60, 20, BLACK
-    );
+        DrawText(
+            TextFormat("Score: %d", score.getPoints()),
+            20, 20, 30, BLACK
+        );
 
-    if (state == GameState::GAME_OVER)
-    {
-        DrawText("GAME OVER", 250, 250, 40, RED);
-        DrawText("Press R to restart", 280, 310, 20, BLACK);
+        DrawText(
+            TextFormat("High Score: %d", score.getHighScore()),
+            20, 60, 20, BLACK
+        );
+
+        if (state == GameState::GAME_OVER)
+        {
+            DrawText("GAME OVER", 250, 250, 40, RED);
+            DrawText("Press R to restart", 280, 310, 20, BLACK);
+            DrawText("Press M to return to menu", 220, 350, 20, BLACK);
+        }
     }
 
     EndDrawing();
@@ -78,10 +96,19 @@ void Game::draw()
 
 void Game::update()
 {
+    if (state == GameState::MENU)
+    {
+        if (IsKeyPressed(KEY_ENTER))
+            reset();
+        return;
+    }
+
     if (state == GameState::GAME_OVER)
     {
         if (IsKeyPressed(KEY_R))
             reset();
+        else if (IsKeyPressed(KEY_M))
+            state = GameState::MENU;
         return;
     }
     

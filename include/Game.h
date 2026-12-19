@@ -9,6 +9,7 @@
 
 enum class GameState
 {
+    MENU,
     PLAYING,
     GAME_OVER
 };
@@ -28,7 +29,7 @@ class Game
         float spawnTimer;
         float spawnInterval;
 
-
+        void drawMenu();
         void update();
         void draw();
         void spawnObstacle();
