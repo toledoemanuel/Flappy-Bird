@@ -42,5 +42,10 @@ void Game::update()
 {
     float dt = GetFrameTime();
 
+    if (IsKeyPressed(KEY_SPACE))
+    {
+        player.jump();
+    }
+
     player.update(dt);
 }

@@ -11,12 +11,14 @@ class Player
         float radius;
         float velocity;
         float gravity;
+        float jumpForce;
 
     public:
         Player();
 
         void draw();
         void update(float dt);
+        void jump();
 };
 
 #endif
