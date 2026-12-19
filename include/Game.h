@@ -2,14 +2,17 @@
 #define GAME_H
 
 #include "Player.h"
+#include "Obstacle.h"
 
 class Game
 {
     private:
-        Player player;
         int ScreenWidth;
         int ScreenHeight;
         int targetFps;
+
+        Player player;
+        Obstacle Obstacle;
 
         void update();
         void draw();
