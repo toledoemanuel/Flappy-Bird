@@ -11,6 +11,7 @@ class Obstacle
         Rectangle upper;
         Rectangle lower;
         float speed;
+        bool passed;
 
     public:
         Obstacle(float x, int screenHeight);
@@ -20,6 +21,10 @@ class Obstacle
 
         bool isOffScreen() const;
         bool checkCollision(const Player& player) const;
+
+        bool hasPassed() const;
+        void markAsPassed();
+        bool isBehind(const Player& player) const;
 };
 
 #endif

@@ -5,6 +5,7 @@ Obstacle::Obstacle(float x, int screenHeight)
     float width = 60.0f;
     float gap = 200.f;
     float upperHeight = GetRandomValue(80, screenHeight - 280);
+    passed = false;
 
     upper.x = x;
     upper.y = 0;
@@ -45,4 +46,19 @@ bool Obstacle::checkCollision(const Player& player) const
     CheckCollisionCircleRec(
         player.getPosition(), player.getRadius(), lower
     );
+}
+
+bool Obstacle::hasPassed() const
+{
+    return passed;
+}
+
+void Obstacle::markAsPassed()
+{
+    passed = true;    
+}
+
+bool Obstacle::isBehind(const Player& player) const
+{
+    return upper.x + upper.width < player.getPosition().x - player.getRadius();
 }
