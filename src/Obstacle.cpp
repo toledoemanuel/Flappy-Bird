@@ -4,7 +4,7 @@ Obstacle::Obstacle(float x, int screenHeight)
 {
     float width = 60.0f;
     float gap = 200.f;
-    float upperHeight = 180.f;
+    float upperHeight = GetRandomValue(80, screenHeight - 280);
 
     upper.x = x;
     upper.y = 0;
