@@ -9,11 +9,14 @@ class Player
         // tipo composto (struct) de dados da biblioteca raylib que tem um float x e float y
         Vector2 position;
         float radius;
+        float velocity;
+        float gravity;
 
     public:
         Player();
 
         void draw();
+        void update(float dt);
 };
 
 #endif
