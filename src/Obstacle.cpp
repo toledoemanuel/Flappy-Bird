@@ -1,0 +1,32 @@
+#include "Obstacle.h"
+
+Obstacle::Obstacle(float x, int screenHeight)
+{
+    float width = 60.0f;
+    float gap = 200.f;
+    float upperHeight = 180.f;
+
+    upper.x = x;
+    upper.y = 0;
+    upper.width = width;
+    upper.height = upperHeight;
+
+    lower.x = x;
+    lower.y = upperHeight + gap;
+    lower.width = width;
+    lower.height = screenHeight - lower.y;
+
+    speed = 200.f;
+}
+
+void Obstacle::draw()
+{
+    DrawRectangleRec(upper, DARKBROWN);
+    DrawRectangleRec(lower, DARKBROWN);
+}
+
+void Obstacle::update(float dt)
+{
+    upper.x -= speed * dt;
+    lower.x -= speed * dt;
+}
