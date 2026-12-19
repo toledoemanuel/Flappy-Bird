@@ -35,3 +35,14 @@ bool Obstacle::isOffScreen() const
 {
     return upper.x + upper.width <= 0;
 }
+
+// Passamos um const para não passar uma cópia desnecessária e evitar que ele possa ser modificado dentro do método
+bool Obstacle::checkCollision(const Player& player) const
+{
+    return CheckCollisionCircleRec(
+        player.getPosition(), player.getRadius(), upper
+    ) ||
+    CheckCollisionCircleRec(
+        player.getPosition(), player.getRadius(), lower
+    );
+}

@@ -2,6 +2,7 @@
 #define OBSTACLE_H
 
 #include "raylib.h"
+#include "Player.h"
 
 class Obstacle
 {
@@ -18,6 +19,7 @@ class Obstacle
         void update(float dt);
 
         bool isOffScreen() const;
+        bool checkCollision(const Player& player) const;
 };
 
 #endif
