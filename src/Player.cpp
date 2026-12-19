@@ -39,3 +39,10 @@ void Player::jump()
     // nesse caso, ao apertar espaço várias vezes a velocidade se acumularia indefinidamente
     velocity = -jumpForce;
 }
+
+void Player::reset()
+{
+    position.x = 200;
+    position.y = 300;
+    velocity = 0.0f;
+}

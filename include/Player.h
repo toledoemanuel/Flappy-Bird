@@ -19,6 +19,7 @@ class Player
         void draw();
         void update(float dt);
         void jump();
+        void reset();
 
         Vector2 getPosition() const;
         float getRadius() const; 
