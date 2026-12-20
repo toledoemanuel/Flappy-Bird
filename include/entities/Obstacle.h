@@ -3,8 +3,8 @@
 
 #include <optional>
 #include "raylib.h"
-#include "Player.h"
-#include "Coin.h"
+#include "entities/Player.h"
+#include "entities/Coin.h"
 
 class Obstacle
 {

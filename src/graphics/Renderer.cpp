@@ -1,5 +1,5 @@
-#include "Renderer.h"
-#include "Button.h"
+#include "graphics/Renderer.h"
+#include "ui/Button.h"
 #include <algorithm>
 
 void Renderer::drawCenteredText(const char* text, int y, int fontSize, Color color)

@@ -1,4 +1,4 @@
-#include "Coin.h"
+#include "entities/Coin.h"
 #include <cmath>
 
 Coin::Coin(float x, float y)

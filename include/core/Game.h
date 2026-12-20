@@ -1,11 +1,11 @@
 #ifndef GAME_H
 #define GAME_H
 
-#include "Player.h"
-#include "Obstacle.h"
+#include "entities/Player.h"
+#include "entities/Obstacle.h"
 #include "Score.h"
-#include "Renderer.h"
-#include "AudioManager.h"
+#include "graphics/Renderer.h"
+#include "audio/AudioManager.h"
 
 #include <vector>
 

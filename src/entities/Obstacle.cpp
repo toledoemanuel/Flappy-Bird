@@ -1,4 +1,4 @@
-#include "Obstacle.h"
+#include "entities/Obstacle.h"
 #include <algorithm>
 
 Obstacle::Obstacle(float x, int screenHeight, float gap)

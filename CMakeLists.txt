@@ -9,14 +9,14 @@ find_package(raylib CONFIG REQUIRED)
 
 add_executable(game
     src/main.cpp
-    src/Game.cpp
-    src/Player.cpp
-    src/Obstacle.cpp
+    src/core/Game.cpp
+    src/entities/Player.cpp
+    src/entities/Obstacle.cpp
     src/Score.cpp
-    src/Renderer.cpp
-    src/Coin.cpp
-    src/AudioManager.cpp
-    src/Button.cpp
+    src/graphics/Renderer.cpp
+    src/entities/Coin.cpp
+    src/audio/AudioManager.cpp
+    src/ui/Button.cpp
 )
 
 target_include_directories(game PRIVATE include)
