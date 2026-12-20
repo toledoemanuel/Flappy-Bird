@@ -22,7 +22,7 @@ class Player
     public:
         Player();
 
-        void draw(const Texture2D& wingsUp, const Texture2D& wingsDown);
+        void draw(const Texture2D& wingsUp, const Texture2D& wingsDown) const;
         void update(float dt);
         void updateAnimation(float dt);
         void jump();

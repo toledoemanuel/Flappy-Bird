@@ -28,7 +28,7 @@ float Player::getRadius() const
     return radius;
 }
 
-void Player::draw(const Texture2D& wingsUp, const Texture2D& wingsDown)
+void Player::draw(const Texture2D& wingsUp, const Texture2D& wingsDown) const
 {
     const Texture2D& texture = (animationFrame == 1 && wingsDown.id != 0) ? wingsDown : wingsUp;
 
