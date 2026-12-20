@@ -86,7 +86,7 @@ void Game::draw()
             renderer.drawGameOver();
     
         else if (state == GameState::PAUSED)
-            renderer.drawPause();
+            renderer.drawPause(audioManager.getMusicVolume());
     }
 
     EndDrawing();
@@ -114,6 +114,10 @@ void Game::update()
     
     if (state == GameState::PAUSED)
     {
+        Vector2 mousePosition = GetMousePosition();
+
+        bool mouseClicked = IsMouseButtonPressed(MOUSE_BUTTON_LEFT);
+
         if (IsKeyPressed(KEY_P))
             state = GameState::PLAYING;
         
@@ -123,10 +127,10 @@ void Game::update()
         else if (IsKeyPressed(KEY_R))
             reset();
         
-        else if (IsKeyPressed(KEY_RIGHT))
+        else if (IsKeyPressed(KEY_RIGHT) || mouseClicked && CheckCollisionPointRec(mousePosition, renderer.getVolumeUpButton()))
             audioManager.setMusicVolume(audioManager.getMusicVolume() + 0.1f);
 
-        else if (IsKeyPressed(KEY_LEFT))
+        else if (IsKeyPressed(KEY_LEFT) || mouseClicked && CheckCollisionPointRec(mousePosition, renderer.getVolumeDownButton()))
             audioManager.setMusicVolume(audioManager.getMusicVolume() - 0.1f);
 
         return;
