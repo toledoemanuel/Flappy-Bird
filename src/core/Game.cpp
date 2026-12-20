@@ -16,6 +16,8 @@ Game::Game()
     }
 
     SetTargetFPS(targetFps);
+
+    gameplay.reset();
 }
 
 Game::~Game()
