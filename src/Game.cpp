@@ -54,7 +54,7 @@ Game::~Game()
 
 void Game::run()
 {
-    while(!WindowShouldClose())
+    while(!WindowShouldClose() && !exitRequested)
     {
         update();
         draw();
@@ -70,6 +70,9 @@ void Game::draw()
     if (state == GameState::MENU)
         renderer.drawMenu(score.getHighScore());
     
+    else if (state == GameState::INSTRUCTIONS)
+        renderer.drawInstructions();
+
     else
     {
         for (Obstacle& obstacle : obstacles)
@@ -98,8 +101,23 @@ void Game::update()
 
     if (state == GameState::MENU)
     {
-        if (IsKeyPressed(KEY_ENTER))
+        if (IsKeyPressed(KEY_ENTER) || renderer.getPlayButton().isClicked())
             reset();
+        
+        else if (renderer.getInstructionsButton().isClicked())
+            state = GameState::INSTRUCTIONS;
+
+        else if (renderer.getExitButton().isClicked())
+            exitRequested = true;
+        
+        return;
+    }
+
+    if (state == GameState::INSTRUCTIONS)
+    {
+        if (renderer.getBackButton().isClicked() || IsKeyPressed(KEY_M))
+            state = GameState::MENU;
+
         return;
     }
 

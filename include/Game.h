@@ -12,6 +12,7 @@
 enum class GameState
 {
     MENU,
+    INSTRUCTIONS,
     PLAYING,
     PAUSED,
     GAME_OVER
@@ -47,6 +48,8 @@ class Game
         float getObstacleSpeed() const;
         float getObstacleSpacing() const;
         float getObstacleGap() const;
+
+        bool exitRequested = false;
 
     public:
         Game();
