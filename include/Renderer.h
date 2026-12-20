@@ -2,6 +2,7 @@
 #define RENDERER_H
 
 #include "raylib.h"
+#include "Button.h"
 #include <vector>
 
 struct ScorePopUp
@@ -27,6 +28,7 @@ class Renderer
         static constexpr float popUpDuration = 0.8f;
 
         Rectangle getVolumeBar() const;
+        Button getMenuButton(int index, const char* text) const;
 
     public:
         void drawBackground();
@@ -49,6 +51,13 @@ class Renderer
 
         Rectangle getVolumeDownButton() const;
         Rectangle getVolumeUpButton() const;
+
+        Button getPlayButton() const;
+        Button getInstructionsButton() const;
+        Button getExitButton() const;
+        Button getBackButton() const;
+
+        void drawInstructions() const;
 };
 
 #endif

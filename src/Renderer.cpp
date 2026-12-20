@@ -86,91 +86,57 @@ void Renderer::drawBackground()
     drawCloud(580, 320, 0.7f);
 }
 
-void Renderer::drawPause(float volume) const
+void Renderer::drawMenu(int highScore)
 {
     int width = GetScreenWidth();
     int height = GetScreenHeight();
 
-    DrawRectangle(0, 0, width, height, Fade(BLACK, 0.6f));
+    // Escurecimento do cenário
+    DrawRectangle(
+        0, 0, width, height,
+        Fade(BLACK, 0.25f)
+    );
 
-    int centerY = height / 2;
+    // Painel central
+    Rectangle panel = {
+        width / 2.0f - 200.0f,
+        height / 2.0f - 230.0f,
+        400.0f,
+        420.0f
+    };
 
-    int titleSize = 50;
-    int fontSize = 25;
-    int lineSpacing = 45;
+    DrawRectangleRec(
+        panel,
+        Color{28, 48, 38, 230}
+    );
+
+    DrawRectangleLinesEx(panel, 3.0f, GOLD);
 
     // Título
     DrawText(
-        "PAUSED",
-        (width - MeasureText("PAUSED", titleSize)) / 2,
-        centerY - 175,
-        titleSize,
+        "SKYFLIGHT",
+        (width - MeasureText("SKYFLIGHT", 45)) / 2,
+        height / 2 - 190,
+        45,
         GOLD
     );
 
-    // Opções do menu
-    const char* options[] = {
-        "Press P to resume",
-        "Press R to restart",
-        "Press M to return to menu"
-    };
-
-    for (int i = 0; i < 3; i++)
-    {
-        DrawText(
-            options[i],
-            (width - MeasureText(options[i], fontSize)) / 2,
-            centerY - 80 + i * lineSpacing,
-            fontSize,
-            WHITE
-        );
-    }
-
-    // Texto do volume
-    int percentage = static_cast<int>(volume * 100 + 0.5f);
-
-    const char* volumeText = TextFormat(
-        "Music Volume: %d%%", percentage
-    );
+    // Recorde
+    const char* recordText =
+        TextFormat("High Score: %d", highScore);
 
     DrawText(
-        volumeText,
-        (width - MeasureText(volumeText, 25)) / 2,
-        centerY + 85,
+        recordText,
+        (width - MeasureText(recordText, 25)) / 2,
+        height / 2 - 115,
         25,
-        GOLD
-    );
-
-    // Barra de volume
-    Rectangle bar = getVolumeBar();
-
-    DrawRectangleRec(bar, DARKGRAY);
-
-    DrawRectangleRec(
-        {bar.x, bar.y, bar.width * volume, bar.height},
-        GOLD
-    );
-
-    DrawRectangleLinesEx(bar, 1.0f, WHITE);
-
-    // Botões de volume
-    Button downButton(getVolumeDownButton(), "-", 25);
-    Button upButton(getVolumeUpButton(), "+", 25);
-
-    downButton.draw();
-    upButton.draw();
-
-    // Instruções
-    const char* instructions =
-        "Use LEFT / RIGHT or click to adjust volume";
-
-    DrawText(
-        instructions,
-        (width - MeasureText(instructions, 18)) / 2,
-        bar.y + 40,
-        18,
         WHITE
     );
+
+    // Botões
+    getPlayButton().draw();
+    getInstructionsButton().draw();
+    getExitButton().draw();
 }
 
 void Renderer::loadResources()
@@ -329,4 +295,38 @@ Rectangle Renderer::getVolumeUpButton() const
         36.0f,
         36.0f
     };
+}
+
+Button Renderer::getMenuButton(int index, const char* text) const
+{
+    float buttonWidth = 260.0f;
+    float buttonHeight = 50.0f;
+    float spacing = 65.0f;
+
+    float x = (GetScreenWidth() - buttonWidth) / 2.0f;
+    float y = GetScreenHeight() / 2.0f - 50.0f + index * spacing;
+
+    Rectangle bounds = {x, y, buttonWidth, buttonHeight};
+
+    return Button(bounds, text, 25);
+}
+
+Button Renderer::getPlayButton() const
+{
+    return getMenuButton(0, "PLAY");
+}
+
+Button Renderer::getInstructionsButton() const
+{
+    return getMenuButton(1, "HOW TO PLAY");
+}
+
+Button Renderer::getExitButton() const
+{
+    return getMenuButton(2, "EXIT");
+}
+
+Button Renderer::getBackButton() const
+{
+    return getMenuButton(3, "BACK");
 }
