@@ -13,13 +13,55 @@ void Renderer::drawCenteredText(const char* text, int y, int fontSize, Color col
 
 void Renderer::drawMenu(int highScore)
 {
-    drawCenteredText("SKYFLIGHT", 160, 50, DARKBLUE);
+    int width = GetScreenWidth();
+    int height = GetScreenHeight();
 
-    drawCenteredText("Press ENTER to play", 300, 24, BLACK);
+    // Escurecimento do cenário
+    DrawRectangle(
+        0, 0, width, height,
+        Fade(BLACK, 0.25f)
+    );
 
-    drawCenteredText("SPACEBAR - Boost", 400, 20, DARKGRAY);
+    // Painel central
+    Rectangle panel = {
+        width / 2.0f - 200.0f,
+        height / 2.0f - 230.0f,
+        400.0f,
+        420.0f
+    };
 
-    drawCenteredText(TextFormat("High Score: %d", highScore), 460, 20, DARKBLUE);
+    DrawRectangleRec(
+        panel,
+        Color{28, 48, 38, 230}
+    );
+
+    DrawRectangleLinesEx(panel, 3.0f, GOLD);
+
+    // Título
+    DrawText(
+        "SKYFLIGHT",
+        (width - MeasureText("SKYFLIGHT", 45)) / 2,
+        height / 2 - 190,
+        45,
+        GOLD
+    );
+
+    // Recorde
+    const char* recordText =
+        TextFormat("High Score: %d", highScore);
+
+    DrawText(
+        recordText,
+        (width - MeasureText(recordText, 25)) / 2,
+        height / 2 - 115,
+        25,
+        WHITE
+    );
+
+    // Botões
+    getPlayButton().draw();
+    getInstructionsButton().draw();
+    getExitButton().draw();
 }
 
 void Renderer::drawGameOver()
@@ -27,6 +69,94 @@ void Renderer::drawGameOver()
     drawCenteredText("GAME OVER", 250, 40, RED);
     drawCenteredText("Press R to restart", 310, 20, BLACK);
     drawCenteredText("Press m to return to MENU", 350, 20, BLACK);
+}
+
+void Renderer::drawPause(float volume) const
+{
+    int width = GetScreenWidth();
+    int height = GetScreenHeight();
+
+    // Escurecimento do cenário
+    DrawRectangle(0, 0, width, height, Fade(BLACK, 0.6f));
+
+    int centerY = height / 2;
+
+    int titleSize = 50;
+    int fontSize = 25;
+    int lineSpacing = 45;
+
+    // Título
+    DrawText(
+        "PAUSED",
+        (width - MeasureText("PAUSED", titleSize)) / 2,
+        centerY - 175,
+        titleSize,
+        GOLD
+    );
+
+    // Opções do menu
+    const char* options[] = {
+        "Press P to resume",
+        "Press R to restart",
+        "Press M to return to menu"
+    };
+
+    for (int i = 0; i < 3; i++)
+    {
+        DrawText(
+            options[i],
+            (width - MeasureText(options[i], fontSize)) / 2,
+            centerY - 80 + i * lineSpacing,
+            fontSize,
+            WHITE
+        );
+    }
+
+    // Texto do volume
+    int percentage = static_cast<int>(volume * 100 + 0.5f);
+
+    const char* volumeText = TextFormat(
+        "Music Volume: %d%%", percentage
+    );
+
+    DrawText(
+        volumeText,
+        (width - MeasureText(volumeText, 25)) / 2,
+        centerY + 85,
+        25,
+        GOLD
+    );
+
+    // Barra de volume
+    Rectangle bar = getVolumeBar();
+
+    DrawRectangleRec(bar, DARKGRAY);
+
+    DrawRectangleRec(
+        {bar.x, bar.y, bar.width * volume, bar.height},
+        GOLD
+    );
+
+    DrawRectangleLinesEx(bar, 1.0f, WHITE);
+
+    // Botões de volume
+    Button downButton(getVolumeDownButton(), "-", 25);
+    Button upButton(getVolumeUpButton(), "+", 25);
+
+    downButton.draw();
+    upButton.draw();
+
+    // Instruções do controle de volume
+    const char* instructions =
+        "Use LEFT / RIGHT or click to adjust volume";
+
+    DrawText(
+        instructions,
+        (width - MeasureText(instructions, 18)) / 2,
+        bar.y + 40,
+        18,
+        WHITE
+    );
 }
 
 void Renderer::drawScore(int points, int highScore)
@@ -86,57 +216,42 @@ void Renderer::drawBackground()
     drawCloud(580, 320, 0.7f);
 }
 
-void Renderer::drawMenu(int highScore)
+void Renderer::drawInstructions() const
 {
     int width = GetScreenWidth();
     int height = GetScreenHeight();
 
-    // Escurecimento do cenário
     DrawRectangle(
         0, 0, width, height,
-        Fade(BLACK, 0.25f)
+        Fade(BLACK, 0.7f)
     );
 
-    // Painel central
-    Rectangle panel = {
-        width / 2.0f - 200.0f,
-        height / 2.0f - 230.0f,
-        400.0f,
-        420.0f
+    DrawText(
+        "HOW TO PLAY",
+        (width - MeasureText("HOW TO PLAY", 40)) / 2,
+        80, 40, GOLD
+    );
+
+    const char* instructions[] = {
+        "SPACE - Fly",
+        "P - Pause the game",
+        "Avoid obstacles to earn points",
+        "Collect coins for 3 extra points",
+        "Difficulty increases over time"
     };
 
-    DrawRectangleRec(
-        panel,
-        Color{28, 48, 38, 230}
-    );
+    for (int i = 0; i < 5; i++)
+    {
+        DrawText(
+            instructions[i],
+            (width - MeasureText(instructions[i], 22)) / 2,
+            height / 2 - 130 + i * 50,
+            22,
+            WHITE
+        );
+    }
 
-    DrawRectangleLinesEx(panel, 3.0f, GOLD);
-
-    // Título
-    DrawText(
-        "SKYFLIGHT",
-        (width - MeasureText("SKYFLIGHT", 45)) / 2,
-        height / 2 - 190,
-        45,
-        GOLD
-    );
-
-    // Recorde
-    const char* recordText =
-        TextFormat("High Score: %d", highScore);
-
-    DrawText(
-        recordText,
-        (width - MeasureText(recordText, 25)) / 2,
-        height / 2 - 115,
-        25,
-        WHITE
-    );
-
-    // Botões
-    getPlayButton().draw();
-    getInstructionsButton().draw();
-    getExitButton().draw();
+    getBackButton().draw();
 }
 
 void Renderer::loadResources()

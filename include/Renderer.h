@@ -36,6 +36,7 @@ class Renderer
         void drawGameOver();
         void drawPause(float volume) const;
         void drawScore(int points, int highScore);
+        void drawInstructions() const;
         void loadResources();
         void unloadResources();
 
@@ -57,7 +58,6 @@ class Renderer
         Button getExitButton() const;
         Button getBackButton() const;
 
-        void drawInstructions() const;
 };
 
 #endif
