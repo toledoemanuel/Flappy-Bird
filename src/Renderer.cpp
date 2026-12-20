@@ -76,16 +76,11 @@ void Renderer::drawPause(float volume) const
     int width = GetScreenWidth();
     int height = GetScreenHeight();
 
-    // Escurecimento do cenário
     DrawRectangle(0, 0, width, height, Fade(BLACK, 0.6f));
 
     int centerY = height / 2;
-
     int titleSize = 50;
-    int fontSize = 25;
-    int lineSpacing = 45;
 
-    // Título
     DrawText(
         "PAUSED",
         (width - MeasureText("PAUSED", titleSize)) / 2,
@@ -94,25 +89,10 @@ void Renderer::drawPause(float volume) const
         GOLD
     );
 
-    // Opções do menu
-    const char* options[] = {
-        "Press P to resume",
-        "Press R to restart",
-        "Press M to return to menu"
-    };
+    getPauseResumeButton().draw();
+    getPauseRestartButton().draw();
+    getPauseMenuButton().draw();
 
-    for (int i = 0; i < 3; i++)
-    {
-        DrawText(
-            options[i],
-            (width - MeasureText(options[i], fontSize)) / 2,
-            centerY - 80 + i * lineSpacing,
-            fontSize,
-            WHITE
-        );
-    }
-
-    // Texto do volume
     int percentage = static_cast<int>(volume * 100 + 0.5f);
 
     const char* volumeText = TextFormat(
@@ -127,7 +107,6 @@ void Renderer::drawPause(float volume) const
         GOLD
     );
 
-    // Barra de volume
     Rectangle bar = getVolumeBar();
 
     DrawRectangleRec(bar, DARKGRAY);
@@ -139,14 +118,12 @@ void Renderer::drawPause(float volume) const
 
     DrawRectangleLinesEx(bar, 1.0f, WHITE);
 
-    // Botões de volume
     Button downButton(getVolumeDownButton(), "-", 25);
     Button upButton(getVolumeUpButton(), "+", 25);
 
     downButton.draw();
     upButton.draw();
 
-    // Instruções do controle de volume
     const char* instructions =
         "Use LEFT / RIGHT or click to adjust volume";
 
@@ -444,4 +421,34 @@ Button Renderer::getExitButton() const
 Button Renderer::getBackButton() const
 {
     return getMenuButton(3, "BACK");
+}
+
+Button Renderer::getPauseButton(int index, const char* text) const
+{
+    float buttonWidth = 260.0f;
+    float buttonHeight = 40.0f;
+    float spacing = 50.0f;
+
+    float x = (GetScreenWidth() - buttonWidth) / 2.0f;
+
+    float y = GetScreenHeight() / 2.0f - 85.0f + index * spacing;
+
+    Rectangle bounds = {x, y, buttonWidth, buttonHeight};
+
+    return Button(bounds, text, 25);
+}
+
+Button Renderer::getPauseResumeButton() const
+{
+    return getPauseButton(0, "RESUME (P)");
+}
+
+Button Renderer::getPauseRestartButton() const
+{
+    return getPauseButton(1, "RESTART (R)");
+}
+
+Button Renderer::getPauseMenuButton() const
+{
+    return getPauseButton(2, "MAIN MENU (M)");
 }

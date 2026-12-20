@@ -29,6 +29,7 @@ class Renderer
 
         Rectangle getVolumeBar() const;
         Button getMenuButton(int index, const char* text) const;
+        Button getPauseButton(int index, const char* text) const;
 
     public:
         void drawBackground();
@@ -57,6 +58,10 @@ class Renderer
         Button getInstructionsButton() const;
         Button getExitButton() const;
         Button getBackButton() const;
+
+        Button getPauseResumeButton() const;
+        Button getPauseRestartButton() const;
+        Button getPauseMenuButton() const;
 
 };
 
