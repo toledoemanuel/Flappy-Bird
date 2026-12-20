@@ -1,8 +1,10 @@
 #ifndef OBSTACLE_H
 #define OBSTACLE_H
 
+#include <optional>
 #include "raylib.h"
 #include "Player.h"
+#include "Coin.h"
 
 class Obstacle
 {
@@ -11,6 +13,7 @@ class Obstacle
         Rectangle upper;
         Rectangle lower;
         bool passed;
+        std::optional<Coin> coin;
 
         void drawTrunk(Rectangle rect, const Texture2D& texture) const;
 
@@ -26,6 +29,9 @@ class Obstacle
         bool hasPassed() const;
         void markAsPassed();
         bool isBehind(const Player& player) const;
+
+        void spawnCoin();
+        bool checkCoinCollision(Vector2 playePosition, float playerRadius);
 };
 
 #endif

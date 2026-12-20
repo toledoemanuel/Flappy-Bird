@@ -63,12 +63,18 @@ void Obstacle::draw(const Texture2D& texture)
 {
     drawTrunk(upper, texture);
     drawTrunk(lower, texture);
+
+    if (coin.has_value())
+        coin->draw();
 }
 
 void Obstacle::update(float dt, float speed)
 {
     upper.x -= speed * dt;
     lower.x -= speed * dt;
+
+    if (coin.has_value())
+        coin->update(dt, upper.x + upper.width / 2.0f);
 }
 
 bool Obstacle::isOffScreen() const
@@ -100,4 +106,28 @@ void Obstacle::markAsPassed()
 bool Obstacle::isBehind(const Player& player) const
 {
     return upper.x + upper.width < player.getPosition().x - player.getRadius();
+}
+
+void Obstacle::spawnCoin()
+{
+    float coinX = upper.x + upper.width / 2.0f;
+    
+    float gapStart = upper.y + upper.height;
+    float gapEnd = lower.y;
+
+    float coinY = (gapStart + gapEnd) / 2.0f;
+
+    coin.emplace(coinX, coinY);
+}
+
+bool Obstacle::checkCoinCollision(Vector2 playerPosition, float playerRadius)
+{
+    if (coin.has_value())
+    {
+        return coin->checkCollision(
+            playerPosition, playerRadius
+        );
+    }
+
+    return false;
 }
