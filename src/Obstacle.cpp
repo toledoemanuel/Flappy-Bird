@@ -1,11 +1,12 @@
 #include "Obstacle.h"
 #include <algorithm>
 
-Obstacle::Obstacle(float x, int screenHeight)
+Obstacle::Obstacle(float x, int screenHeight, float gap)
 {
     float width = 60.0f;
-    float gap = 200.f;
-    float upperHeight = GetRandomValue(80, screenHeight - 280);
+
+    float upperHeight = GetRandomValue(80, static_cast<int>(screenHeight - gap - 80));
+    
     passed = false;
 
     upper.x = x;

@@ -18,7 +18,7 @@ class Obstacle
         void drawTrunk(Rectangle rect, const Texture2D& texture) const;
 
     public:
-        Obstacle(float x, int screenHeight);
+        Obstacle(float x, int screenHeight, float gap);
 
         void draw(const Texture2D& woodTexture, const Texture2D& coinTexture) const;
         void update(float dt, float speed);
