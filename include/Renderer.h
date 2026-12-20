@@ -30,6 +30,7 @@ class Renderer
         void drawBackground();
         void drawMenu(int highScore);
         void drawGameOver();
+        void drawPause() const;
         void drawScore(int points, int highScore);
         void loadResources();
         void unloadResources();

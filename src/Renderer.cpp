@@ -85,6 +85,49 @@ void Renderer::drawBackground()
     drawCloud(580, 320, 0.7f);
 }
 
+void Renderer::drawPause() const
+{
+    int width = GetScreenWidth();
+    int height = GetScreenHeight();
+
+    DrawRectangle(
+        0, 0, width, height,
+        Fade(BLACK, 0.6f)
+    );
+
+    DrawText(
+        "PAUSED",
+        (width - MeasureText("PAUSED", 50)) / 2,
+        height / 2 - 150,
+        50,
+        GOLD
+    );
+
+    DrawText(
+        "Press P to resume",
+        (width - MeasureText("Press P to resume", 25)) / 2,
+        height / 2 - 40,
+        25,
+        WHITE
+    );
+
+    DrawText(
+        "Press R to restart",
+        (width - MeasureText("Press R to restart", 25)) / 2,
+        height / 2 + 80,
+        25,
+        WHITE
+    );
+
+    DrawText(
+        "Press M to return to MENU",
+        (width - MeasureText("Press M to return to MENU", 25)) / 2,
+        height / 2 + 80,
+        25,
+        WHITE
+    );
+}
+
 void Renderer::loadResources()
 {
     forestBackground = LoadTexture("assets/textures/forest.png");
