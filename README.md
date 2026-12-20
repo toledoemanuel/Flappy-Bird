@@ -76,16 +76,21 @@ SkyFlight/
 
 ### Architecture
 
-The game uses object-oriented programming to separate its core responsibilities.
+The source and header trees share the same folders: `core/`, `entities/`, `graphics/`, `ui/`, and `audio/`. `Score` sits at the root of both trees, and the entry point remains in `src/main.cpp`.
 
 | Class | Responsibility |
 | --- | --- |
-| `Game` | Game loop, state transitions, difficulty, and coordination of entities |
+| `Game` | Game loop, state transitions, and coordination of gameplay and screens |
+| `Gameplay` | Obstacle spawning, difficulty, collisions, and scoring rules |
 | `Player` | Flight physics, movement, collision geometry, and sprite animation |
 | `Obstacle` | Obstacle geometry, movement, passing detection, and optional coins |
 | `Coin` | Vertical animation, collection detection, and rendering |
 | `Score` | Current score, high score, and persistence |
-| `Renderer` | Background, visual resources, HUD, menus, and score popups |
+| `Renderer` | Background and gameplay scene rendering |
+| `TextureManager` | Texture loading and cleanup |
+| `ScorePopupManager` | Floating score popup animation and drawing |
+| `MainMenu`, `InstructionsScreen`, `PauseMenu`, `GameOverScreen` | Screen layout, drawing, and input |
+| `HUD` | In-game score display |
 | `AudioManager` | Music loading, playback, volume control, and resource cleanup |
 | `Button` | Reusable button rendering, hover effects, and click detection |
 
@@ -144,7 +149,6 @@ This project provided practical experience with:
 
 ## Future improvements
 
-- Refactor the `Renderer` into independent screen, HUD, and resource-management components.
 - Introduce automated tests for score and difficulty rules.
 - Persist music volume across application sessions.
 - Add portable release builds for easier installation.
