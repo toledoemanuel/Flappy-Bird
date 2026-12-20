@@ -1,5 +1,5 @@
 #include "ui/MainMenu.h"
-#include "MenuLayout.h"
+#include "ui/MenuLayout.h"
 
 void MainMenu::draw(int highScore) const
 {

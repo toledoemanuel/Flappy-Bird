@@ -1,5 +1,5 @@
 #include "ui/GameOverScreen.h"
-#include "MenuLayout.h"
+#include "ui/MenuLayout.h"
 
 void GameOverScreen::draw(int points, int highScore) const
 {
