@@ -7,6 +7,7 @@ class AudioManager
 {
     private:
         Music backgroundMusic{};
+        float musicVolume = 0.3f;
 
     public:
         void loadResources();
@@ -17,6 +18,7 @@ class AudioManager
         void stopMusic();
 
         void setMusicVolume(float volume);
+        float getMusicVolume() const;
 };
 
 #endif

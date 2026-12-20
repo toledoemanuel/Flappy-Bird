@@ -1,4 +1,5 @@
 #include "AudioManager.h"
+#include <algorithm>
 
 void AudioManager::loadResources()
 {
@@ -7,7 +8,7 @@ void AudioManager::loadResources()
     if (IsMusicValid(backgroundMusic))
     {
         backgroundMusic.looping = true;
-        setMusicVolume(0.3f);
+        setMusicVolume(musicVolume);
     }
 }
 
@@ -31,8 +32,11 @@ void AudioManager::stopMusic()
 
 void AudioManager::setMusicVolume(float volume)
 {
+    // clamp é um método que garante que um valor (nesse caso, volume) esteja entre um intervalo (nesse caso, [0.0f, 1.0f])
+    musicVolume = std::clamp(volume, 0.0f, 1.0f);
+
     if (IsMusicValid(backgroundMusic))
-        SetMusicVolume(backgroundMusic, volume);
+        SetMusicVolume(backgroundMusic, musicVolume);
 }
 
 void AudioManager::unloadResources()
@@ -43,4 +47,9 @@ void AudioManager::unloadResources()
         UnloadMusicStream(backgroundMusic);
         backgroundMusic = {};
     }
+}
+
+float AudioManager::getMusicVolume() const
+{
+    return musicVolume;
 }

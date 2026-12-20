@@ -90,42 +90,38 @@ void Renderer::drawPause() const
     int width = GetScreenWidth();
     int height = GetScreenHeight();
 
-    DrawRectangle(
-        0, 0, width, height,
-        Fade(BLACK, 0.6f)
-    );
+    DrawRectangle(0, 0, width, height, Fade(BLACK, 0.6f));
+
+    int centerY = height / 2;
+
+    int titleSize = 50;
+    int fontSize = 25;
+    int lineSpacing = 50;
 
     DrawText(
         "PAUSED",
-        (width - MeasureText("PAUSED", 50)) / 2,
-        height / 2 - 150,
-        50,
+        (width - MeasureText("PAUSED", titleSize)) / 2,
+        centerY - 140,
+        titleSize,
         GOLD
     );
 
-    DrawText(
+    const char* options[] = {
         "Press P to resume",
-        (width - MeasureText("Press P to resume", 25)) / 2,
-        height / 2 - 40,
-        25,
-        WHITE
-    );
-
-    DrawText(
         "Press R to restart",
-        (width - MeasureText("Press R to restart", 25)) / 2,
-        height / 2 + 80,
-        25,
-        WHITE
-    );
+        "Press M to return to menu"
+    };
 
-    DrawText(
-        "Press M to return to MENU",
-        (width - MeasureText("Press M to return to MENU", 25)) / 2,
-        height / 2 + 80,
-        25,
-        WHITE
-    );
+    for (int i = 0; i < 3; i++)
+    {
+        DrawText(
+            options[i],
+            (width - MeasureText(options[i], fontSize)) / 2,
+            centerY - 30 + i * lineSpacing,
+            fontSize,
+            WHITE
+        );
+    }
 }
 
 void Renderer::loadResources()
