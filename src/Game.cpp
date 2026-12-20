@@ -136,13 +136,13 @@ void Game::update()
 
         bool mouseClicked = IsMouseButtonPressed(MOUSE_BUTTON_LEFT);
 
-        if (IsKeyPressed(KEY_P))
+        if (IsKeyPressed(KEY_P) || renderer.getPauseResumeButton().isClicked())
             state = GameState::PLAYING;
         
-        else if (IsKeyPressed(KEY_M))
+        else if (IsKeyPressed(KEY_M) || renderer.getPauseMenuButton().isClicked())
             state = GameState::MENU;
         
-        else if (IsKeyPressed(KEY_R))
+        else if (IsKeyPressed(KEY_R) || renderer.getPauseRestartButton().isClicked())
             reset();
         
         else if (IsKeyPressed(KEY_RIGHT) || mouseClicked && CheckCollisionPointRec(mousePosition, renderer.getVolumeUpButton()))
