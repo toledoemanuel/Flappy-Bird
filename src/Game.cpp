@@ -111,6 +111,25 @@ void Game::update()
         return;
     }
     
+    if (state == GameState::PAUSED)
+    {
+        if (IsKeyPressed(KEY_P))
+            state = GameState::PLAYING;
+        
+        else if (IsKeyPressed(KEY_M))
+            state = GameState::MENU;
+        
+        else if (IsKeyPressed(KEY_R));
+            reset();
+
+        return;
+    }
+
+    if (state == GameState::PLAYING && IsKeyPressed(KEY_P))
+    {
+        state = GameState::PAUSED;
+        return;
+    }
     
     float dt = GetFrameTime();
     elapsedTime += dt;
