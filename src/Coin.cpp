@@ -27,18 +27,41 @@ void Coin::update(float dt, float x)
     position.y = baseY + amplitude * std::sin(2.0f * PI * frequency * animationTimer);
 }
 
-void Coin::draw() const
+void Coin::draw(const Texture2D& texture) const
 {
     if (collected)
         return;
-    
-    DrawCircleV(position, radius, GOLD);
 
-    DrawCircleLines(
-        static_cast<int>(position.x),
-        static_cast<int>(position.y),
-        radius - 3.0f,
-        ORANGE
+    // Caso a textura não seja carregada
+    if (texture.id == 0)
+    {
+        DrawCircleV(position, radius, GOLD);
+        return;
+    }
+
+    Rectangle source = {
+        0.0f,
+        0.0f,
+        (float)texture.width,
+        (float)texture.height
+    };
+
+    Rectangle destination = {
+        position.x - radius,
+        position.y - radius,
+        radius * 2.0f,
+        radius * 2.0f
+    };
+    
+    Vector2 origin = {0.0f, 0.0f};
+
+    DrawTexturePro(
+        texture,
+        source,
+        destination,
+        origin,
+        0.0f,
+        WHITE
     );
 }
 

@@ -21,7 +21,7 @@ class Coin
         Coin(float x, float y);
 
         void update(float dt, float x);
-        void draw() const;
+        void draw(const Texture2D& texture) const;
 
         bool checkCollision(Vector2 playerPosition, float playerRadius);
 
