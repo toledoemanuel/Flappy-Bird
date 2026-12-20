@@ -122,6 +122,12 @@ void Game::update()
         
         else if (IsKeyPressed(KEY_R))
             reset();
+        
+        else if (IsKeyPressed(KEY_RIGHT))
+            audioManager.setMusicVolume(audioManager.getMusicVolume() + 0.1f);
+
+        else if (IsKeyPressed(KEY_LEFT))
+            audioManager.setMusicVolume(audioManager.getMusicVolume() - 0.1f);
 
         return;
     }
