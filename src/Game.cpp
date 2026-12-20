@@ -65,6 +65,7 @@ void Game::draw()
         
         player.draw(renderer.getBirdTexture(), renderer.getBirdDownTexture());
 
+        renderer.drawScorePopups();
         renderer.drawScore(score.getPoints(), score.getHighScore());
 
         if (state == GameState::GAME_OVER)
@@ -96,6 +97,7 @@ void Game::update()
     
     
     float dt = GetFrameTime();
+    renderer.updateScorePopups(dt);
 
     if (IsKeyPressed(KEY_SPACE))
     {
@@ -140,7 +142,10 @@ void Game::update()
     for (Obstacle& obstacle : obstacles)
     {
         if (obstacle.checkCoinCollision(player.getPosition(), player.getRadius()))
+        {
             score.increment(3);
+            renderer.addScorePopup(player.getPosition(), 3);
+        }
     }
 
     updateScore();
@@ -187,6 +192,7 @@ void Game::reset()
     spawnTimer = 0.0f;
 
     spawnObstacle();
+    renderer.clearScorePopups();
 
     state = GameState::PLAYING;
 }
