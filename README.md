@@ -4,7 +4,7 @@ SkyFlight is a 2D arcade flying game developed in C++17 using raylib. Guide a ye
 
 This project was developed as a hands-on introduction to game programming, object-oriented design, and software engineering practices.
 
-![SkyFlight main menu](docs/screenshots/main_menu.webp)
+![SkyFlight main menu](docs/screenshots/main_menu.png)
 
 ## Features
 
@@ -23,11 +23,11 @@ This project was developed as a hands-on introduction to game programming, objec
 
 | Gameplay | Coin collection |
 | :---: | :---: |
-| ![A bird flying through forest obstacles](docs/screenshots/gameplay.webp) | ![Collectible coins between obstacles](docs/screenshots/coin.webp) |
+| ![A bird flying through forest obstacles](docs/screenshots/gameplay.png) | ![Collectible coins between obstacles](docs/screenshots/coin.png) |
 
 | Pause menu | Game over |
 | :---: | :---: |
-| ![Pause menu with music volume controls](docs/screenshots/pause_menu.webp) | ![Game-over screen with score and restart options](docs/screenshots/game_over.webp) |
+| ![Pause menu with music volume controls](docs/screenshots/pause_menu.png) | ![Game-over screen with score and restart options](docs/screenshots/game_over.png) |
 
 ## How to play
 
