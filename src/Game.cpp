@@ -86,7 +86,7 @@ void Game::draw()
         renderer.drawScore(score.getPoints(), score.getHighScore());
 
         if (state == GameState::GAME_OVER)
-            renderer.drawGameOver();
+            renderer.drawGameOver(score.getPoints(), score.getHighScore());
     
         else if (state == GameState::PAUSED)
             renderer.drawPause(audioManager.getMusicVolume());
@@ -123,10 +123,12 @@ void Game::update()
 
     if (state == GameState::GAME_OVER)
     {
-        if (IsKeyPressed(KEY_R))
+        if (IsKeyPressed(KEY_R) || renderer.getGameOverRestartButton().isClicked())
             reset();
-        else if (IsKeyPressed(KEY_M))
+        
+        else if (IsKeyPressed(KEY_M) || renderer.getGameOverMenuButton().isClicked())
             state = GameState::MENU;
+        
         return;
     }
     
