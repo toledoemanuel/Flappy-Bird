@@ -18,9 +18,9 @@ int Score::getHighScore() const
     return highScore;
 }
 
-void Score::increment()
+void Score::increment(int amount)
 {
-    points++;
+    points += amount;
 
     if (points > highScore)
     {

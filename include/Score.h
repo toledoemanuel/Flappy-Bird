@@ -13,7 +13,7 @@ class Score
         int getPoints() const;
         int getHighScore() const;
 
-        void increment();
+        void increment(int ammount = 1);
         void reset();
 
         void loadHighScore();
