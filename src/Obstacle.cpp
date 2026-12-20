@@ -59,13 +59,13 @@ void Obstacle::drawTrunk(Rectangle rect, const Texture2D& texture) const
     }
 }
 
-void Obstacle::draw(const Texture2D& texture)
+void Obstacle::draw(const Texture2D& woodTexture, const Texture2D& coinTexture) const
 {
-    drawTrunk(upper, texture);
-    drawTrunk(lower, texture);
+    drawTrunk(upper, woodTexture);
+    drawTrunk(lower, woodTexture);
 
     if (coin.has_value())
-        coin->draw();
+        coin->draw(coinTexture);
 }
 
 void Obstacle::update(float dt, float speed)

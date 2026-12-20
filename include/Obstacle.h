@@ -20,7 +20,7 @@ class Obstacle
     public:
         Obstacle(float x, int screenHeight);
 
-        void draw(const Texture2D& texture);
+        void draw(const Texture2D& woodTexture, const Texture2D& coinTexture) const;
         void update(float dt, float speed);
 
         bool isOffScreen() const;
