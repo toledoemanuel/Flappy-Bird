@@ -26,11 +26,13 @@ class Renderer
         std::vector<ScorePopUp> scorePopUps;
         static constexpr float popUpDuration = 0.8f;
 
+        Rectangle getVolumeBar() const;
+
     public:
         void drawBackground();
         void drawMenu(int highScore);
         void drawGameOver();
-        void drawPause() const;
+        void drawPause(float volume) const;
         void drawScore(int points, int highScore);
         void loadResources();
         void unloadResources();
@@ -44,6 +46,9 @@ class Renderer
         void updateScorePopups(float dt);
         void drawScorePopups() const;
         void clearScorePopups();
+
+        Rectangle getVolumeDownButton() const;
+        Rectangle getVolumeUpButton() const;
 };
 
 #endif

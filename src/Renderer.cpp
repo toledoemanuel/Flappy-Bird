@@ -85,7 +85,7 @@ void Renderer::drawBackground()
     drawCloud(580, 320, 0.7f);
 }
 
-void Renderer::drawPause() const
+void Renderer::drawPause(float volume) const
 {
     int width = GetScreenWidth();
     int height = GetScreenHeight();
@@ -96,16 +96,18 @@ void Renderer::drawPause() const
 
     int titleSize = 50;
     int fontSize = 25;
-    int lineSpacing = 50;
+    int lineSpacing = 45;
 
+    // Título
     DrawText(
         "PAUSED",
         (width - MeasureText("PAUSED", titleSize)) / 2,
-        centerY - 140,
+        centerY - 175,
         titleSize,
         GOLD
     );
 
+    // Opções do menu
     const char* options[] = {
         "Press P to resume",
         "Press R to restart",
@@ -117,11 +119,78 @@ void Renderer::drawPause() const
         DrawText(
             options[i],
             (width - MeasureText(options[i], fontSize)) / 2,
-            centerY - 30 + i * lineSpacing,
+            centerY - 80 + i * lineSpacing,
             fontSize,
             WHITE
         );
     }
+
+    // Texto do volume
+    int percentage = static_cast<int>(volume * 100 + 0.5f);
+
+    const char* volumeText = TextFormat(
+        "Music Volume: %d%%", percentage
+    );
+
+    DrawText(
+        volumeText,
+        (width - MeasureText(volumeText, 25)) / 2,
+        centerY + 85,
+        25,
+        GOLD
+    );
+
+    // Barra de volume
+    Rectangle bar = getVolumeBar();
+
+    DrawRectangleRec(bar, DARKGRAY);
+
+    DrawRectangleRec(
+        {bar.x, bar.y, bar.width * volume, bar.height},
+        GOLD
+    );
+
+    DrawRectangleLinesEx(bar, 1.0f, WHITE);
+
+    // Botões de volume
+    Rectangle downButton = getVolumeDownButton();
+    Rectangle upButton = getVolumeUpButton();
+
+    DrawRectangleRec(downButton, DARKGRAY);
+    DrawRectangleRec(upButton, DARKGRAY);
+
+    DrawRectangleLinesEx(downButton, 2.0f, WHITE);
+    DrawRectangleLinesEx(upButton, 2.0f, WHITE);
+
+    // Símbolo do botão de diminuir
+    DrawText(
+        "-",
+        downButton.x + (downButton.width - MeasureText("-", 25)) / 2,
+        downButton.y + (downButton.height - 25) / 2,
+        25,
+        WHITE
+    );
+
+    // Símbolo do botão de aumentar
+    DrawText(
+        "+",
+        upButton.x + (upButton.width - MeasureText("+", 25)) / 2,
+        upButton.y + (upButton.height - 25) / 2,
+        25,
+        WHITE
+    );
+
+    // Instruções
+    const char* instructions =
+        "Use LEFT / RIGHT or click to adjust volume";
+
+    DrawText(
+        instructions,
+        (width - MeasureText(instructions, 18)) / 2,
+        bar.y + 40,
+        18,
+        WHITE
+    );
 }
 
 void Renderer::loadResources()
@@ -246,4 +315,38 @@ void Renderer::drawScorePopups() const
 void Renderer::clearScorePopups()
 {
     scorePopUps.clear();
+}
+
+Rectangle Renderer::getVolumeBar() const
+{
+    return {
+        GetScreenWidth() / 2.0f - 150.0f,
+        GetScreenHeight() / 2.0f + 125.0f,
+        300.0f,
+        20.0f
+    };
+}
+
+Rectangle Renderer::getVolumeDownButton() const
+{
+    Rectangle bar = getVolumeBar();
+
+    return {
+        bar.x - 50.0f,
+        bar.y - 8.0f,
+        36.0f,
+        36.0f
+    };
+}
+
+Rectangle Renderer::getVolumeUpButton() const
+{
+    Rectangle bar = getVolumeBar();
+
+    return {
+        bar.x + bar.width + 14.0f,
+        bar.y - 8.0f,
+        36.0f,
+        36.0f
+    };
 }
