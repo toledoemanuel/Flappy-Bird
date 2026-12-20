@@ -83,9 +83,10 @@ void Game::draw()
         renderer.drawScore(score.getPoints(), score.getHighScore());
 
         if (state == GameState::GAME_OVER)
-        {
             renderer.drawGameOver();
-        }
+    
+        else if (state == GameState::PAUSED)
+            renderer.drawPause();
     }
 
     EndDrawing();
