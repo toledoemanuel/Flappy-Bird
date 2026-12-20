@@ -21,11 +21,20 @@ Game::Game()
     targetFps = 60;
     spawnTimer = 0.0f;
     spawnInterval = 1.6f;
+    elapsedTime = 0.0f;
     state = GameState::MENU;
 
     InitWindow(screenWidth, screenHeight, "Sky Flight");
 
+    InitAudioDevice();
+
     renderer.loadResources();
+
+    if (IsAudioDeviceReady())
+    {
+        audioManager.loadResources();
+        audioManager.playMusic();
+    }
 
     SetTargetFPS(targetFps);
 
@@ -35,6 +44,11 @@ Game::Game()
 Game::~Game()
 {
     renderer.unloadResources();
+
+    audioManager.unloadResources();
+    if (IsAudioDeviceReady())  
+        CloseAudioDevice();
+
     CloseWindow();
 }
 
@@ -79,6 +93,8 @@ void Game::draw()
 
 void Game::update()
 {
+    audioManager.updateMusic();
+
     if (state == GameState::MENU)
     {
         if (IsKeyPressed(KEY_ENTER))
@@ -97,6 +113,7 @@ void Game::update()
     
     
     float dt = GetFrameTime();
+    elapsedTime += dt;
     renderer.updateScorePopups(dt);
 
     if (IsKeyPressed(KEY_SPACE))
@@ -112,7 +129,7 @@ void Game::update()
         obstacle.update(dt,speed);
     }
     
-    spawnInterval = 320.0f / speed;
+    spawnInterval = getObstacleSpacing() / speed;
     spawnTimer += dt;
 
     if (spawnTimer >= spawnInterval)
@@ -158,7 +175,7 @@ void Game::spawnObstacle()
 
     if (score.getPoints() >= 10)
     {
-        if (GetRandomValue(1, 100) <= 50)
+        if (GetRandomValue(1, 100) <= 35)
             obstacles.back().spawnCoin();
     }
 }
@@ -190,6 +207,7 @@ void Game::reset()
     obstacles.clear();
 
     spawnTimer = 0.0f;
+    elapsedTime = 0.0f;
 
     spawnObstacle();
     renderer.clearScorePopups();
@@ -219,3 +237,11 @@ float Game::getObstacleSpeed() const
     return 200.0f + (getDifficultyLevel() - 1) * 25.0f;
 }
 
+float Game::getObstacleSpacing() const
+{
+    float initialSpacing = 320.0f;
+    float minimumSpacing = 170.f;
+    float reductionRate = 2.0f;
+
+    return max(minimumSpacing, initialSpacing - reductionRate * elapsedTime);
+}

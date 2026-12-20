@@ -5,6 +5,7 @@
 #include "Obstacle.h"
 #include "Score.h"
 #include "Renderer.h"
+#include "AudioManager.h"
 
 #include <vector>
 
@@ -27,9 +28,12 @@ class Game
         Score score;
         std::vector<Obstacle> obstacles;
         Renderer renderer;
+        AudioManager audioManager;
 
         float spawnTimer;
         float spawnInterval;
+
+        float elapsedTime;
 
         void update();
         void draw();
@@ -40,6 +44,7 @@ class Game
 
         int getDifficultyLevel() const;
         float getObstacleSpeed() const;
+        float getObstacleSpacing() const;
 
     public:
         Game();
