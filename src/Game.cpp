@@ -120,7 +120,7 @@ void Game::update()
         else if (IsKeyPressed(KEY_M))
             state = GameState::MENU;
         
-        else if (IsKeyPressed(KEY_R));
+        else if (IsKeyPressed(KEY_R))
             reset();
 
         return;
