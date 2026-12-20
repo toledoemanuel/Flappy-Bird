@@ -64,11 +64,60 @@ void Renderer::drawMenu(int highScore)
     getExitButton().draw();
 }
 
-void Renderer::drawGameOver()
+void Renderer::drawGameOver(int points, int highScore) const
 {
-    drawCenteredText("GAME OVER", 250, 40, RED);
-    drawCenteredText("Press R to restart", 310, 20, BLACK);
-    drawCenteredText("Press m to return to MENU", 350, 20, BLACK);
+    int width = GetScreenWidth();
+    int height = GetScreenHeight();
+
+    int centerX = width / 2;
+    int centerY = height / 2;
+
+    DrawRectangle(0, 0, width, height, Fade(BLACK, 0.6f));
+
+    Rectangle panel = {
+        centerX - 210.0f,
+        centerY - 220.0f,
+        420.0f,
+        420.0f
+    };
+
+    DrawRectangleRec(panel, Color{28, 48, 38, 240});
+    DrawRectangleLinesEx(panel, 3.0f, GOLD);
+
+    DrawText(
+        "GAME OVER",
+        (width - MeasureText("GAME OVER", 45)) / 2,
+        centerY - 185,
+        45,
+        Color{239, 130, 114, 255}
+    );
+
+    const char* scoreText = TextFormat(
+        "Your Score: %d", points
+    );
+
+    DrawText(
+        scoreText,
+        (width - MeasureText(scoreText, 30)) / 2,
+        centerY - 100,
+        30,
+        WHITE
+    );
+
+    const char* recordText = TextFormat(
+        "High Score: %d", highScore
+    );
+
+    DrawText(
+        recordText,
+        (width - MeasureText(recordText, 25)) / 2,
+        centerY - 45,
+        25,
+        GOLD
+    );
+
+    getGameOverRestartButton().draw();
+    getGameOverMenuButton().draw();
 }
 
 void Renderer::drawPause(float volume) const
@@ -451,4 +500,14 @@ Button Renderer::getPauseRestartButton() const
 Button Renderer::getPauseMenuButton() const
 {
     return getPauseButton(2, "MAIN MENU (M)");
+}
+
+Button Renderer::getGameOverRestartButton() const
+{
+    return getMenuButton(1, "PLAY AGAIN (R)");
+}
+
+Button Renderer::getGameOverMenuButton() const
+{
+    return getMenuButton(2, "MAIN MENU (M)");
 }

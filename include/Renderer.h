@@ -34,7 +34,7 @@ class Renderer
     public:
         void drawBackground();
         void drawMenu(int highScore);
-        void drawGameOver();
+        void drawGameOver(int points, int highScore) const;
         void drawPause(float volume) const;
         void drawScore(int points, int highScore);
         void drawInstructions() const;
@@ -63,6 +63,8 @@ class Renderer
         Button getPauseRestartButton() const;
         Button getPauseMenuButton() const;
 
+        Button getGameOverRestartButton() const;
+        Button getGameOverMenuButton() const;
 };
 
 #endif
