@@ -137,6 +137,12 @@ void Game::update()
         return;
     }
 
+    for (Obstacle& obstacle : obstacles)
+    {
+        if (obstacle.checkCoinCollision(player.getPosition(), player.getRadius()))
+            score.increment(3);
+    }
+
     updateScore();
 }
 
@@ -144,6 +150,12 @@ void Game::spawnObstacle()
 {
     // Mesma ideia do: obstacles.push_back(Obstacle(screenWidth, screenHeight)), só que sem precisar criar um objeto temporário
     obstacles.emplace_back(screenWidth, screenHeight);
+
+    if (score.getPoints() >= 10)
+    {
+        if (GetRandomValue(1, 100) <= 30)
+            obstacles.back().spawnCoin();
+    }
 }
 
 bool Game::checkCollision() const
