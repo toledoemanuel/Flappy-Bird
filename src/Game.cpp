@@ -153,7 +153,7 @@ void Game::spawnObstacle()
 
     if (score.getPoints() >= 10)
     {
-        if (GetRandomValue(1, 100) <= 30)
+        if (GetRandomValue(1, 100) <= 50)
             obstacles.back().spawnCoin();
     }
 }
