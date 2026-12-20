@@ -173,7 +173,7 @@ void Game::spawnObstacle()
     float gapHeight = getObstacleGap();
 
     // Mesma ideia do: obstacles.push_back(Obstacle(screenWidth, screenHeight)), só que sem precisar criar um objeto temporário
-    obstacles.emplace_back(screenWidth, screenHeight, gapHeight);
+    obstacles.emplace_back(screenWidth, screenHeight, getObstacleGap());
 
     if (score.getPoints() >= 10)
     {
