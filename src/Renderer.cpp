@@ -1,4 +1,5 @@
 #include "Renderer.h"
+#include "Button.h"
 #include <algorithm>
 
 void Renderer::drawCenteredText(const char* text, int y, int fontSize, Color color)
@@ -153,32 +154,11 @@ void Renderer::drawPause(float volume) const
     DrawRectangleLinesEx(bar, 1.0f, WHITE);
 
     // Botões de volume
-    Rectangle downButton = getVolumeDownButton();
-    Rectangle upButton = getVolumeUpButton();
+    Button downButton(getVolumeDownButton(), "-", 25);
+    Button upButton(getVolumeUpButton(), "+", 25);
 
-    DrawRectangleRec(downButton, DARKGRAY);
-    DrawRectangleRec(upButton, DARKGRAY);
-
-    DrawRectangleLinesEx(downButton, 2.0f, WHITE);
-    DrawRectangleLinesEx(upButton, 2.0f, WHITE);
-
-    // Símbolo do botão de diminuir
-    DrawText(
-        "-",
-        downButton.x + (downButton.width - MeasureText("-", 25)) / 2,
-        downButton.y + (downButton.height - 25) / 2,
-        25,
-        WHITE
-    );
-
-    // Símbolo do botão de aumentar
-    DrawText(
-        "+",
-        upButton.x + (upButton.width - MeasureText("+", 25)) / 2,
-        upButton.y + (upButton.height - 25) / 2,
-        25,
-        WHITE
-    );
+    downButton.draw();
+    upButton.draw();
 
     // Instruções
     const char* instructions =
