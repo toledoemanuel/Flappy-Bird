@@ -45,6 +45,7 @@ class Game
         int getDifficultyLevel() const;
         float getObstacleSpeed() const;
         float getObstacleSpacing() const;
+        float getObstacleGap() const;
 
     public:
         Game();

@@ -170,8 +170,10 @@ void Game::update()
 
 void Game::spawnObstacle()
 {
+    float gapHeight = getObstacleGap();
+
     // Mesma ideia do: obstacles.push_back(Obstacle(screenWidth, screenHeight)), só que sem precisar criar um objeto temporário
-    obstacles.emplace_back(screenWidth, screenHeight);
+    obstacles.emplace_back(screenWidth, screenHeight, gapHeight);
 
     if (score.getPoints() >= 10)
     {
@@ -244,4 +246,13 @@ float Game::getObstacleSpacing() const
     float reductionRate = 2.0f;
 
     return max(minimumSpacing, initialSpacing - reductionRate * elapsedTime);
+}
+
+float Game::getObstacleGap() const
+{
+    float initialGap = 200.0f;
+    float minimumGap = 130.0f;
+    float reductionRate = 1.0f;
+
+    return max(minimumGap, initialGap - reductionRate * elapsedTime);
 }
