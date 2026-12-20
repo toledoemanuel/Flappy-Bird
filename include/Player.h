@@ -17,6 +17,8 @@ class Player
         float animationTimer;
         float frameDuration;
 
+        void checkCoinCollection();
+
     public:
         Player();
 

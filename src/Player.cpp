@@ -1,5 +1,6 @@
 #include "Player.h"
 #include <algorithm>
+#include <iostream>
 
 Player::Player()
 {
@@ -11,6 +12,10 @@ Player::Player()
     gravity = 800.0f;
     jumpForce = 350.0f;
     rotation = 0.0f;
+
+    animationFrame = 0;
+    animationTimer = 0.0f;
+    frameDuration = 0.12f;
 }
 
 Vector2 Player::getPosition() const
