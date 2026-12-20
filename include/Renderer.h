@@ -2,6 +2,14 @@
 #define RENDERER_H
 
 #include "raylib.h"
+#include <vector>
+
+struct ScorePopUp
+{
+    Vector2 position;
+    float remainingTime;
+    int points; 
+}; 
 
 class Renderer
 {
@@ -15,6 +23,9 @@ class Renderer
         Texture2D birdDownTexture{};
         Texture2D coinTexture{};
 
+        std::vector<ScorePopUp> scorePopUps;
+        static constexpr float popUpDuration = 0.8f;
+
     public:
         void drawBackground();
         void drawMenu(int highScore);
@@ -27,6 +38,11 @@ class Renderer
         const Texture2D& getBirdTexture() const;
         const Texture2D& getBirdDownTexture() const;
         const Texture2D& getCoinTexture() const;
+
+        void addScorePopup(Vector2 position, int points);
+        void updateScorePopups(float dt);
+        void drawScorePopups() const;
+        void clearScorePopups();
 };
 
 #endif
