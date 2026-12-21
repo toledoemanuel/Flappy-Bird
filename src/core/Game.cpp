@@ -124,15 +124,25 @@ void Game::update()
         return;
     }
 
+    const bool jumpRequested = IsKeyPressed(KEY_SPACE);
+
+    if (jumpRequested)
+        audioManager.playFlap();
+
     const float dt = GetFrameTime();
     scorePopups.update(dt);
 
-    const auto result = gameplay.update(dt, IsKeyPressed(KEY_SPACE));
+    const auto result = gameplay.update(dt, jumpRequested);
     if (result.collided)
     {
+        audioManager.playHit();
+
         state = GameState::GAME_OVER;
         return;
     }
+
+    if (result.coinsCollected > 0)
+        audioManager.playCoin();
 
     for (int i = 0; i < result.coinsCollected; ++i)
     {
