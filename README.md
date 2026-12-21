@@ -16,6 +16,7 @@ This project was developed as a hands-on introduction to game programming, objec
 - Floating coin animations and a fading **+3** score notification upon collection.
 - Persistent high score stored locally.
 - Original lo-fi background music with adjustable volume.
+- Sound effects when the bird flaps after pressing **Space**, collects a coin, or hits a wooden obstacle.
 - Main menu, instructions screen, pause menu, and game-over screen.
 - Reusable mouse-interactive buttons with hover effects and keyboard shortcuts.
 
@@ -64,7 +65,7 @@ The longer you survive, the closer the obstacles become and the narrower their o
 SkyFlight/
 ├── assets/
 │   ├── textures/       # Background, obstacle, bird, and coin textures
-│   └── sounds/         # Background music
+│   └── sounds/         # Background music and sound effects
 ├── docs/
 │   └── screenshots/    # Images used in this README
 ├── include/            # Header files and class declarations
@@ -76,7 +77,7 @@ SkyFlight/
 
 ### Architecture
 
-The source and header trees share the same folders: `core/`, `entities/`, `graphics/`, `ui/`, and `audio/`. `Score` sits at the root of both trees, and the entry point remains in `src/main.cpp`.
+The source and header trees share the same folders: `core/`, `entities/`, `graphics/`, `ui/`, and `audio/`. The score implementation lives in `src/core/Score.cpp` and its header in `include/core/Score.h`. The entry point is `src/main.cpp`.
 
 | Class | Responsibility |
 | --- | --- |
@@ -91,7 +92,7 @@ The source and header trees share the same folders: `core/`, `entities/`, `graph
 | `ScorePopupManager` | Floating score popup animation and drawing |
 | `MainMenu`, `InstructionsScreen`, `PauseMenu`, `GameOverScreen` | Screen layout, drawing, and input |
 | `HUD` | In-game score display |
-| `AudioManager` | Music loading, playback, volume control, and resource cleanup |
+| `AudioManager` | Loading, playback, and cleanup for music and sound effects, plus music volume control |
 | `Button` | Reusable button rendering, hover effects, and click detection |
 
 The game loop separates updates from rendering. An enumerated game state controls transitions between the main menu, instructions, gameplay, pause, and game over.
@@ -133,7 +134,7 @@ Run the game:
 .\build\game.exe
 ```
 
-> Run the executable from the repository root so the relative paths to textures and music resolve correctly. Adjust the MSYS2 path in these commands if your installation is in a different location.
+> Run the executable from the repository root so the relative paths to textures and audio assets resolve correctly. Adjust the MSYS2 path in these commands if your installation is in a different location.
 
 ## Learning objectives
 
