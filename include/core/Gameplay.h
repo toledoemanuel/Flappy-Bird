@@ -2,7 +2,7 @@
 
 #include "entities/Obstacle.h"
 #include "entities/Player.h"
-#include "Score.h"
+#include "core/Score.h"
 #include <vector>
 
 class Gameplay
