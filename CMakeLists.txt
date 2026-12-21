@@ -13,7 +13,7 @@ add_executable(game
     src/core/Gameplay.cpp
     src/entities/Player.cpp
     src/entities/Obstacle.cpp
-    src/Score.cpp
+    src/core/Score.cpp
     src/graphics/Renderer.cpp
     src/entities/Coin.cpp
     src/audio/AudioManager.cpp
