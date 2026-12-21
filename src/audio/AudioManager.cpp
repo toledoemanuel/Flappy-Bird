@@ -4,18 +4,49 @@
 void AudioManager::loadResources()
 {
     backgroundMusic = LoadMusicStream("assets/sounds/music.ogg");
+    
+        if (IsMusicValid(backgroundMusic))
+        {
+            backgroundMusic.looping = true;
+            setMusicVolume(musicVolume);
+        }
 
-    if (IsMusicValid(backgroundMusic))
-    {
-        backgroundMusic.looping = true;
-        setMusicVolume(musicVolume);
-    }
+    coinSound = LoadSound("assets/sounds/coin.wav");
+    flapSound = LoadSound("assets/sounds/flap.wav");
+    hitSound = LoadSound("assets/sounds/hit.wav");
+
+    if (IsSoundValid(coinSound))
+        SetSoundVolume(coinSound, 0.6f);
+    
+    if (IsSoundValid(flapSound))
+        SetSoundVolume(flapSound, 0.4f);
+
+    if (IsSoundValid(hitSound))
+        SetSoundVolume(hitSound, 0.6f);
 }
 
 void AudioManager::playMusic()
 {
     if (IsMusicValid(backgroundMusic))  
         PlayMusicStream(backgroundMusic);
+}
+
+void AudioManager::playCoin()
+{
+    if (IsSoundValid(coinSound))
+        PlaySound(coinSound);
+}
+
+void AudioManager::playFlap()
+{
+    if (IsSoundValid(flapSound))
+        PlaySound(flapSound);
+}
+
+void AudioManager::playHit()
+{
+    if (IsSoundValid(hitSound))
+        PlaySound(hitSound);
 }
 
 void AudioManager::updateMusic()
@@ -46,6 +77,24 @@ void AudioManager::unloadResources()
         StopMusicStream(backgroundMusic);
         UnloadMusicStream(backgroundMusic);
         backgroundMusic = {};
+    }
+
+    if (IsSoundValid(coinSound))
+    {
+        UnloadSound(coinSound);
+        coinSound = {};
+    }
+
+    if (IsSoundValid(flapSound))
+    {
+        UnloadSound(flapSound);
+        flapSound = {};
+    }
+
+    if (IsSoundValid(hitSound))
+    {
+        UnloadSound(hitSound);
+        hitSound = {};
     }
 }
 

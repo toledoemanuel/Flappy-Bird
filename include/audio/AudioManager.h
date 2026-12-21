@@ -8,6 +8,10 @@ class AudioManager
     private:
         Music backgroundMusic{};
         float musicVolume = 0.3f;
+        
+        Sound coinSound{};
+        Sound flapSound{};
+        Sound hitSound{};
 
     public:
         void loadResources();
@@ -16,6 +20,10 @@ class AudioManager
         void playMusic();
         void updateMusic();
         void stopMusic();
+
+        void playCoin();
+        void playFlap();
+        void playHit();
 
         void setMusicVolume(float volume);
         float getMusicVolume() const;
